@@ -1,0 +1,4 @@
+policy,runs,median_min,p95_min,mean_min,ci95_lo,ci95_hi,golden_hour_pct,gh_ci95_lo,gh_ci95_hi,referral_loop_pct,referral_reduction_pct,over_triage_pct
+naive_nearest,1000,23.9,87.9,39.2,37.4,40.9,69.5,66.6,72.4,35.6,0.0,0.0
+always_l1,1000,33.5,78.5,39.1,37.8,40.4,85.3,83.1,87.5,9.7,72.8,22.8
+right_trauma,1000,19.6,62.5,24.3,23.3,25.3,94.3,92.9,95.7,2.1,94.1,5.4

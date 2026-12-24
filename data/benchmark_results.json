@@ -1,0 +1,169 @@
+{
+  "seed": 20261226,
+  "runs": 1000,
+  "staleRateBaselinePct": 15,
+  "policies": {
+    "naive_nearest": {
+      "runs": 1000,
+      "meanMin": 39.2,
+      "meanCi95": [
+        37.4,
+        40.9
+      ],
+      "medianMin": 23.9,
+      "p95Min": 87.9,
+      "goldenHourPct": 69.5,
+      "goldenHourCi95": [
+        66.6,
+        72.4
+      ],
+      "referralLoopPct": 35.6,
+      "referralLoopCi95": [
+        32.6,
+        38.6
+      ],
+      "referralReductionPct": 0.0,
+      "overTriagePct": 0.0
+    },
+    "always_l1": {
+      "runs": 1000,
+      "meanMin": 39.1,
+      "meanCi95": [
+        37.8,
+        40.4
+      ],
+      "medianMin": 33.5,
+      "p95Min": 78.5,
+      "goldenHourPct": 85.3,
+      "goldenHourCi95": [
+        83.1,
+        87.5
+      ],
+      "referralLoopPct": 9.7,
+      "referralLoopCi95": [
+        7.9,
+        11.5
+      ],
+      "referralReductionPct": 72.8,
+      "overTriagePct": 22.8
+    },
+    "right_trauma": {
+      "runs": 1000,
+      "meanMin": 24.3,
+      "meanCi95": [
+        23.3,
+        25.3
+      ],
+      "medianMin": 19.6,
+      "p95Min": 62.5,
+      "goldenHourPct": 94.3,
+      "goldenHourCi95": [
+        92.9,
+        95.7
+      ],
+      "referralLoopPct": 2.1,
+      "referralLoopCi95": [
+        1.2,
+        3.0
+      ],
+      "referralReductionPct": 94.1,
+      "overTriagePct": 5.4
+    }
+  },
+  "staleSweep": [
+    {
+      "staleRatePct": 0,
+      "rightTraumaGoldenHourPct": 91.7,
+      "rightTraumaGoldenHourCi95": [
+        90.0,
+        93.4
+      ],
+      "rightTraumaMedianMin": 18.9,
+      "rightTraumaReferralPct": 0.7,
+      "naiveGoldenHourPct": 70.0
+    },
+    {
+      "staleRatePct": 10,
+      "rightTraumaGoldenHourPct": 93.9,
+      "rightTraumaGoldenHourCi95": [
+        92.4,
+        95.4
+      ],
+      "rightTraumaMedianMin": 18.9,
+      "rightTraumaReferralPct": 1.3,
+      "naiveGoldenHourPct": 71.9
+    },
+    {
+      "staleRatePct": 25,
+      "rightTraumaGoldenHourPct": 93.1,
+      "rightTraumaGoldenHourCi95": [
+        91.5,
+        94.7
+      ],
+      "rightTraumaMedianMin": 19.1,
+      "rightTraumaReferralPct": 2.7,
+      "naiveGoldenHourPct": 71.5
+    },
+    {
+      "staleRatePct": 40,
+      "rightTraumaGoldenHourPct": 93.3,
+      "rightTraumaGoldenHourCi95": [
+        91.8,
+        94.8
+      ],
+      "rightTraumaMedianMin": 18.3,
+      "rightTraumaReferralPct": 4.2,
+      "naiveGoldenHourPct": 72.1
+    }
+  ],
+  "deadZoneSweep": [
+    {
+      "deadZoneDelayMin": 0,
+      "rightTraumaGoldenHourPct": 94.3,
+      "rightTraumaGoldenHourCi95": [
+        92.9,
+        95.7
+      ],
+      "rightTraumaMedianMin": 19.6,
+      "naiveGoldenHourPct": 69.5
+    },
+    {
+      "deadZoneDelayMin": 2,
+      "rightTraumaGoldenHourPct": 93.8,
+      "rightTraumaGoldenHourCi95": [
+        92.3,
+        95.3
+      ],
+      "rightTraumaMedianMin": 20.6,
+      "naiveGoldenHourPct": 69.5
+    },
+    {
+      "deadZoneDelayMin": 5,
+      "rightTraumaGoldenHourPct": 93.4,
+      "rightTraumaGoldenHourCi95": [
+        91.9,
+        94.9
+      ],
+      "rightTraumaMedianMin": 22.1,
+      "naiveGoldenHourPct": 69.5
+    },
+    {
+      "deadZoneDelayMin": 10,
+      "rightTraumaGoldenHourPct": 92.9,
+      "rightTraumaGoldenHourCi95": [
+        91.3,
+        94.5
+      ],
+      "rightTraumaMedianMin": 24.6,
+      "naiveGoldenHourPct": 69.5
+    }
+  ],
+  "assumptions": [
+    "NH-16 corridor geometry uses 9 interpolated waypoints from Khordha (west) to Tangi (north).",
+    "Drive time = (Haversine km \u00d7 1.28 winding) / (52 km/h \u00d7 rain_mult \u00d7 night_mult); Monsoon=0.78\u00d7, Night=0.86\u00d7.",
+    "Wrong-door intake (22m), re-triage (18m), CHC stabilization (7m), pre-alerted ER handoff (8m) are modeled PoC assumptions.",
+    "Stale data rate flips a hospital's reported CT/wait status to outdated info (unseen outage causing unexpected diversion).",
+    "Dead-zone SMS delay models late trauma-bay pre-alert adding up to +5m ER prep overhead when delayed \u226510m.",
+    "All simulations use a fixed deterministic seed (default 20261226) for full judge reproducibility."
+  ]
+}
