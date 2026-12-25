@@ -14,99 +14,99 @@
   const I18N = {
     en: {
       langLabel: 'EN',
-      heroStepTitle: '3 Simple Picture Taps — No App Needed',
-      heroStepSub: 'Tap what you see right now. If unsure, we safely assume serious care so no minute is lost.',
+      heroStepTitle: 'Crash assessment',
+      heroStepSub: 'Tap what you see; unsure answers default to urgent trauma care',
       qConscious: '1. Is the person awake?',
       qBreathing: '2. Are they breathing?',
       qBleeding: '3. Heavy bleeding?',
-      qHighEnergy: '4. High-speed or bad crash?',
+      qHighEnergy: '4. High-speed or severe impact?',
       yes: 'Yes',
       no: 'No',
-      notSure: 'Not Sure',
+      notSure: 'Not sure',
       speakBtn: 'Listen',
       stopSpeak: 'Stop',
-      panicIdle: '10-second safety timer — if nobody taps, we choose urgent care to stay safe.',
-      panicCounting: (s) => `No tap yet? Choosing urgent care safely in ${s}s…`,
-      panicTriggered: 'No tap after 10s — safely treated as serious so doctors get ready.',
-      uncertainNote: 'Not sure? That is okay — we safely choose urgent care so no time is lost.',
-      emtToggle: 'More Medical Details (for Ambulance Staff)',
-      emtHint: 'Optional extra checks for trained helpers. Sent automatically inside the short text alert.',
+      panicIdle: '10s safety timer — defaults to urgent care if no tap',
+      panicCounting: (s) => `No tap yet — choosing urgent care in ${s}s`,
+      panicTriggered: 'No tap after 10s — defaulted to urgent care',
+      uncertainNote: 'Marked unsure — defaulted to urgent care',
+      emtToggle: 'Ambulance crew clinical checks',
+      emtHint: 'Optional trauma flags and vitals included in the outbound SMS',
       emtUnhelmeted: 'Bike crash without helmet',
-      emtPediatric: 'Child (under 12 years)',
+      emtPediatric: 'Child under 12 years',
       emtPregnant: 'Pregnant woman',
       emtSpine: 'Possible neck or back injury',
-      emtVitals: 'Hidden Bleeding Check (Heart Rate ÷ Blood Pressure)',
-      siNormal: 'Readings look steady right now.',
-      siWarn: 'High risk of hidden bleeding — upgraded to urgent hospital!',
-      dispatchCta: 'Send Alert to Hospital',
-      policyCta: 'Free Treatment & Helper Receipt',
-      waterfallTitle: 'Does Going to the Right Hospital Save Time?',
-      waterfallSub: 'Same crash, two choices. Turn Rain or Night on and off to see the time change.',
-      waterfallNaive: 'Nearest Small Clinic',
+      emtVitals: 'Shock Index (HR ÷ SBP)',
+      siNormal: 'Vitals within normal range',
+      siWarn: 'Shock Index above 0.90 — upgraded to Level 1 trauma care',
+      dispatchCta: 'Send alert to hospital',
+      policyCta: 'Treatment & helper receipt',
+      waterfallTitle: 'Golden-hour time comparison',
+      waterfallSub: 'Same crash, two paths — toggle rain or night above to inspect sensitivity',
+      waterfallNaive: 'Nearest clinic',
       waterfallRT: 'RightTrauma',
       waterfallLimit: '60-MINUTE SAFE LIMIT',
       waterfallFootnote: 'Clinic wait and transfer times are sample estimates.',
-      directLabel: 'Straight to Ready Hospital',
-      stabilizeLabel: 'Quick Stop to Stabilize First',
+      directLabel: 'Direct route',
+      stabilizeLabel: 'Stabilize first',
       erLabel: 'Care',
-      intakeLabel: 'Waiting',
-      transferLabel: '2nd Trip',
+      intakeLabel: 'Wait',
+      transferLabel: '2nd trip',
       reTriageLabel: 'Re-check',
-      savedInside: (m) => `${m} min left`,
-      missedBy: (m) => `${m} min late`,
-      tabTriage: '1. Quick Check',
-      tabMap: '2. Map & Texts',
-      tabSurge: '3. Big Bus Crash',
-      tabGap: '4. Highway Safety Map',
-      tabBench: '5. Test Results',
+      savedInside: (m) => `${m}m spare`,
+      missedBy: (m) => `${m}m late`,
+      tabTriage: 'Quick check',
+      tabMap: 'Map & SMS',
+      tabSurge: 'Mass casualty',
+      tabGap: 'Corridor coverage',
+      tabBench: 'Benchmarks',
     },
     or: {
       langLabel: 'ଓଡ଼ିଆ',
-      heroStepTitle: '୩ଟି ସହଜ ଚିତ୍ର ଟ୍ୟାପ୍ — କୌଣସି ଆପ୍ ଦରକାର ନାହିଁ',
-      heroStepSub: 'ଏବେ ଯାହା ଦେଖୁଛନ୍ତି ଟ୍ୟାପ୍ କରନ୍ତୁ । ନିଶ୍ଚିତ ନଥିଲେ ଆମେ ସୁରକ୍ଷିତ ଭାବରେ ଗୁରୁତର ଚିକିତ୍ସା ବାଛୁ ।',
+      heroStepTitle: 'ଦୁର୍ଘଟଣା ଯାଞ୍ଚ',
+      heroStepSub: 'ଯାହା ଦେଖୁଛନ୍ତି ଟ୍ୟାପ୍ କରନ୍ତୁ — ନିଶ୍ଚିତ ନଥିଲେ ଜରୁରୀ ଚିକିତ୍ସା ବଛାଯିବ',
       qConscious: '୧. ରୋଗୀ ଚେତନ ଅଛନ୍ତି କି?',
       qBreathing: '୨. ନିଶ୍ୱାସ ନେଉଛନ୍ତି କି?',
       qBleeding: '୩. ପ୍ରବଳ ରକ୍ତସ୍ରାବ ହେଉଛି କି?',
-      qHighEnergy: '୪. ଜୋରରେ ଧକ୍କା / ଭୟଙ୍କର ଦୁର୍ଘଟଣା କି?',
+      qHighEnergy: '୪. ଜୋରରେ ଧକ୍କା ବା ଗୁରୁତର ଦୁର୍ଘଟଣା କି?',
       yes: 'ହଁ',
       no: 'ନା',
       notSure: 'ଜାଣିନାହିଁ',
       speakBtn: 'ଶୁଣନ୍ତୁ',
       stopSpeak: 'ବନ୍ଦ କରନ୍ତୁ',
-      panicIdle: '୧୦ ସେକେଣ୍ଡ ସୁରକ୍ଷା ଟାଇମର — ଉତ୍ତର ନ ମିଳିଲେ ସୁରକ୍ଷିତ ଜରୁରୀ ଚିକିତ୍ସା ବାଛିବ ।',
-      panicCounting: (s) => `ଉତ୍ତର ନ ମିଳିଲେ ${s} ସେକେଣ୍ଡରେ ସୁରକ୍ଷିତ ଚିକିତ୍ସା ବାଛିବ…`,
-      panicTriggered: '୧୦ ସେକେଣ୍ଡ ହେଲା — ସୁରକ୍ଷା ପାଇଁ ଗୁରୁତର ଚିକିତ୍ସା ବାଛାଗଲା ।',
-      uncertainNote: '“ଜାଣିନାହିଁ” ଚୟନ — ସୁରକ୍ଷିତ ଭାବେ ଜରୁରୀ ହସ୍ପିଟାଲକୁ ପଠାଯାଉଛି ।',
-      emtToggle: 'ଆମ୍ବୁଲାନ୍ସ କର୍ମଚାରୀଙ୍କ ପାଇଁ ଅଧିକ ବିବରଣୀ',
-      emtHint: 'ଇଚ୍ଛାଧୀନ ଯାଞ୍ଚ — ଛୋଟ ମେସେଜ୍‌ରେ ହସ୍ପିଟାଲକୁ ପଠାଯାଏ ।',
+      panicIdle: '୧୦ ସେକେଣ୍ଡ ସୁରକ୍ଷା ଟାଇମର — ଟ୍ୟାପ୍ ନକଲେ ଜରୁରୀ ଚିକିତ୍ସା ବାଛିବ',
+      panicCounting: (s) => `ଉତ୍ତର ନ ମିଳିଲେ ${s} ସେକେଣ୍ଡରେ ଜରୁରୀ ଚିକିତ୍ସା ବାଛିବ`,
+      panicTriggered: '୧୦ ସେକେଣ୍ଡ ହେଲା — ଜରୁରୀ ଚିକିତ୍ସା ବାଛାଗଲା',
+      uncertainNote: 'ଜାଣିନାହିଁ ଚୟନ — ସୁରକ୍ଷିତ ଭାବେ ଜରୁରୀ ହସ୍ପିଟାଲକୁ ପଠାଯାଉଛି',
+      emtToggle: 'ଆମ୍ବୁଲାନ୍ସ କର୍ମଚାରୀଙ୍କ ପାଇଁ ଅଧିକ ଯାଞ୍ଚ',
+      emtHint: 'ଇଚ୍ଛାଧୀନ ଯାଞ୍ଚ — ଛୋଟ ମେସେଜ୍‌ରେ ହସ୍ପିଟାଲକୁ ପଠାଯାଏ',
       emtUnhelmeted: 'ହେଲମେଟ୍ ବିନା ବାଇକ୍ ଦୁର୍ଘଟଣା',
       emtPediatric: 'ଶିଶୁ (୧୨ ବର୍ଷରୁ କମ୍)',
       emtPregnant: 'ଗର୍ଭବତୀ ମହିଳା',
       emtSpine: 'ବେକ ବା ପିଠି ଆଘାତ ସନ୍ଦେହ',
       emtVitals: 'ଭିତର ରକ୍ତସ୍ରାବ ଯାଞ୍ଚ (ହୃଦସ୍ପନ୍ଦନ ÷ ରକ୍ତଚାପ)',
-      siNormal: 'ଏବେ ସବୁ ଠିକ୍ ଲାଗୁଛି ।',
-      siWarn: 'ଭିତର ରକ୍ତସ୍ରାବ ଭୟ — ଜରୁରୀ ହସ୍ପିଟାଲକୁ ଉନ୍ନୀତ!',
+      siNormal: 'ଏବେ ସବୁ ଠିକ୍ ଲାଗୁଛି',
+      siWarn: 'ଭିତର ରକ୍ତସ୍ରାବ ସନ୍ଦେହ — ଜରୁରୀ ହସ୍ପିଟାଲକୁ ଉନ୍ନୀତ',
       dispatchCta: 'ହସ୍ପିଟାଲକୁ ସୂଚନା ପଠାନ୍ତୁ',
       policyCta: 'ମାଗଣା ଚିକିତ୍ସା ଓ ସହାୟକ ରସିଦ୍',
-      waterfallTitle: 'ସଠିକ୍ ହସ୍ପିଟାଲ ବାଛିଲେ କେତେ ସମୟ ବଞ୍ଚିବ?',
-      waterfallSub: 'ଏକଇ ଦୁର୍ଘଟଣା, ଦୁଇଟି ରାସ୍ତା — ବର୍ଷା ଓ ରାତିରେ ପରିବର୍ତ୍ତନ ଦେଖନ୍ତୁ ।',
-      waterfallNaive: 'ପାଖ ଛୋଟ କ୍ଲିନିକ୍',
+      waterfallTitle: 'ସୁବର୍ଣ୍ଣ-ଘଣ୍ଟା ସମୟ ତୁଳନା',
+      waterfallSub: 'ଏକଇ ଦୁର୍ଘଟଣା, ଦୁଇଟି ରାସ୍ତା — ବର୍ଷା ଓ ରାତିରେ ପରିବର୍ତ୍ତନ ଦେଖନ୍ତୁ',
+      waterfallNaive: 'ପାଖ କ୍ଲିନିକ୍',
       waterfallRT: 'RightTrauma',
       waterfallLimit: '୬୦ ମିନିଟ୍ ସୁରକ୍ଷିତ ସୀମା',
       waterfallFootnote: 'କ୍ଲିନିକ୍ ଅପେକ୍ଷା ଓ ଯାତ୍ରା ସମୟ ନମୁନା ଅନୁମାନ ଅଟେ ।',
-      directLabel: 'ସିଧା ପ୍ରସ୍ତୁତ ହସ୍ପିଟାଲ',
+      directLabel: 'ସିଧା ରାସ୍ତା',
       stabilizeLabel: 'ପ୍ରଥମେ ପ୍ରାଥମିକ ଚିକିତ୍ସା',
       erLabel: 'ଚିକିତ୍ସା',
       intakeLabel: 'ଅପେକ୍ଷା',
       transferLabel: '୨ୟ ଯାତ୍ରା',
       reTriageLabel: 'ପୁନଃ ଯାଞ୍ଚ',
-      savedInside: (m) => `${m} ମି. ବାକି`,
-      missedBy: (m) => `${m} ମି. ବିଳମ୍ବ`,
-      tabTriage: '୧. ସହଜ ଯାଞ୍ଚ',
-      tabMap: '୨. ମ୍ୟାପ୍ ଓ ମେସେଜ୍',
-      tabSurge: '୩. ବସ୍ ଦୁର୍ଘଟଣା',
-      tabGap: '୪. ରାସ୍ତା ସୁରକ୍ଷା ମ୍ୟାପ୍',
-      tabBench: '୫. ପରୀକ୍ଷା ଫଳାଫଳ',
+      savedInside: (m) => `${m}ମି ବାକି`,
+      missedBy: (m) => `${m}ମି ବିଳମ୍ବ`,
+      tabTriage: 'ସହଜ ଯାଞ୍ଚ',
+      tabMap: 'ମ୍ୟାପ୍ ଓ ମେସେଜ୍',
+      tabSurge: 'ବସ୍ ଦୁର୍ଘଟଣା',
+      tabGap: 'ରାସ୍ତା ସୁରକ୍ଷା ମ୍ୟାପ୍',
+      tabBench: 'ପରୀକ୍ଷା ଫଳାଫଳ',
     },
   };
 
@@ -114,27 +114,29 @@
     return I18N[lang] || I18N.en;
   }
 
-  // Bold inline SVG pictograms with traffic-light colors (zero external assets)
+  // Uniform 1.5px stroke clinical pictograms (warm paper tile, single subtle accent)
   const PICTOGRAMS = {
-    conscious: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-      <path d="M22 30c0-7 4.5-12 10-12s10 5 10 12c0 3-1.5 5.5-3.5 7.5V42h-13v-4.5C23.5 35.5 22 33 22 30z" fill="#2563eb"/>
-      <rect x="27" y="44" width="10" height="4" rx="2" fill="#1e3a8a"/>
-      <circle cx="28" cy="29" r="2" fill="#fff"/>
-      <circle cx="36" cy="29" r="2" fill="#fff"/>
+    conscious: `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="8" fill="#efe9df" />
+      <circle cx="20" cy="15" r="5" stroke="#1f1b16" stroke-width="1.5" />
+      <path d="M11 30c0-4.4 4-8 9-8s9 3.6 9 8" stroke="#1f1b16" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="18.2" cy="14.5" r="0.9" fill="#1f1b16" />
+      <circle cx="21.8" cy="14.5" r="0.9" fill="#1f1b16" />
     </svg>`,
-    breathing: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-      <path d="M32 16v14M32 24c-8 0-15 6-15 16 0 4 3 6 7 6 4 0 6-3 6-7V26M32 24c8 0 15 6 15 16 0 4-3 6-7 6-4 0-6-3-6-7V26" fill="#22c55e" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/>
+    breathing: `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="8" fill="#efe9df" />
+      <path d="M20 10v9" stroke="#1f1b16" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M20 16c-5 0-9 3.5-9 9.5 0 2.5 1.8 4.5 4.2 4.5 2.4 0 3.8-1.6 3.8-4.2V17" stroke="#0f6e66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M20 16c5 0 9 3.5 9 9.5 0 2.5-1.8 4.5-4.2 4.5-2.4 0-3.8-1.6-3.8-4.2V17" stroke="#0f6e66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>`,
-    bleeding: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
-      <path d="M32 15c0 0-14 16-14 25a14 14 0 0 0 28 0c0-9-14-25-14-25z" fill="#dc2626"/>
-      <path d="M26 39a6 6 0 0 0 6 6" fill="none" stroke="#fecaca" stroke-width="2.5" stroke-linecap="round"/>
+    bleeding: `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="8" fill="#efe9df" />
+      <path d="M20 10s-8 9.2-8 14.5a8 8 0 0 0 16 0C28 19.2 20 10 20 10z" stroke="#c42b2b" stroke-width="1.5" stroke-linejoin="round" fill="rgba(196,43,43,0.12)" />
+      <path d="M16.5 25a3.5 3.5 0 0 0 3.5 3.5" stroke="#c42b2b" stroke-width="1.5" stroke-linecap="round" />
     </svg>`,
-    highEnergy: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-      <polygon points="32,14 37,25 49,21 41,31 51,38 39,40 40,51 32,43 24,51 25,40 13,38 23,31 15,21 27,25" fill="#f59e0b" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+    highEnergy: `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+      <rect width="40" height="40" rx="8" fill="#efe9df" />
+      <path d="M21 9l-8 12h7l-1 10 8-12h-7l1-10z" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round" fill="rgba(180,83,9,0.12)" />
     </svg>`,
   };
 
@@ -211,51 +213,57 @@
     const pct = (m) => `${Math.max(0, (m / maxMin) * 100).toFixed(2)}%`;
     const limitPct = `${((60 / maxMin) * 100).toFixed(2)}%`;
 
-    // Build Naive segments
+    // Build Naive segments (neutral warm stone ramp)
     const naiveSegs = [];
     if (nb.wrongDoor) {
-      naiveSegs.push({ label: `Drive ${nb.driveToClinicMin}m`, min: nb.driveToClinicMin, color: '#3b82f6' });
-      naiveSegs.push({ label: `${t.intakeLabel} ${nb.intakeMin}m`, min: nb.intakeMin, color: '#d97706' });
-      naiveSegs.push({ label: `${t.transferLabel} ${nb.secondTransferMin}m`, min: nb.secondTransferMin, color: '#ef4444' });
-      naiveSegs.push({ label: `${t.reTriageLabel} ${nb.reTriageMin}m`, min: nb.reTriageMin, color: '#991b1b' });
+      naiveSegs.push({ label: `Drive ${nb.driveToClinicMin}m`, min: nb.driveToClinicMin, color: '#d8d0c3', text: '#1f1b16' });
+      naiveSegs.push({ label: `${t.intakeLabel} ${nb.intakeMin}m`, min: nb.intakeMin, color: '#c2b9aa', text: '#1f1b16' });
+      naiveSegs.push({ label: `${t.transferLabel} ${nb.secondTransferMin}m`, min: nb.secondTransferMin, color: '#9a8f7f', text: '#fdfbf7' });
+      naiveSegs.push({ label: `${t.reTriageLabel} ${nb.reTriageMin}m`, min: nb.reTriageMin, color: '#7b7266', text: '#fdfbf7' });
     } else {
-      naiveSegs.push({ label: `Drive ${nb.driveToClinicMin}m`, min: nb.driveToClinicMin, color: '#3b82f6' });
-      naiveSegs.push({ label: `${t.erLabel} ${nb.intakeMin}m`, min: nb.intakeMin, color: '#0f766e' });
+      naiveSegs.push({ label: `Drive ${nb.driveToClinicMin}m`, min: nb.driveToClinicMin, color: '#d8d0c3', text: '#1f1b16' });
+      naiveSegs.push({ label: `${t.erLabel} ${nb.intakeMin}m`, min: nb.intakeMin, color: '#c2b9aa', text: '#1f1b16' });
     }
 
-    // Build RightTrauma segments
+    // Build RightTrauma segments (accent teal + caution amber only for stopover)
     const rtSegs = [];
     if (dispatchResult.mode === 'STABILIZE_FIRST' && dispatchResult.stopover) {
       rtSegs.push({
         label: `Quick stop ${bd.stopoverDrive}m`,
         min: bd.stopoverDrive,
-        color: '#f59e0b',
+        color: '#d97706',
+        text: '#fdfbf7',
       });
       rtSegs.push({
         label: `First aid ${bd.stopoverWait}m`,
         min: bd.stopoverWait,
         color: '#b45309',
+        text: '#fdfbf7',
       });
       rtSegs.push({
-        label: `To big hosp ${bd.transferDrive}m`,
+        label: `Transfer ${bd.transferDrive}m`,
         min: bd.transferDrive,
-        color: '#0d9488',
+        color: '#0f6e66',
+        text: '#fdfbf7',
       });
       rtSegs.push({
         label: `${t.erLabel} ${bd.erHandoff}m`,
         min: bd.erHandoff,
-        color: '#115e59',
+        color: '#158077',
+        text: '#fdfbf7',
       });
     } else {
       rtSegs.push({
         label: `${t.directLabel} ${bd.drive}m`,
         min: bd.drive,
-        color: '#0284c7',
+        color: '#0f6e66',
+        text: '#fdfbf7',
       });
       rtSegs.push({
         label: `${t.erLabel} ${bd.erHandoff}m`,
         min: bd.erHandoff,
-        color: '#0f766e',
+        color: '#158077',
+        text: '#fdfbf7',
       });
     }
 
@@ -263,7 +271,7 @@
       segs
         .map(
           (s) =>
-            `<div class="wf-seg" style="width:${pct(s.min)};background:${s.color}" title="${s.label}">${
+            `<div class="wf-seg" style="width:${pct(s.min)};background:${s.color};color:${s.text}" title="${s.label}">${
               s.min >= 7 ? `<span>${s.label}</span>` : ''
             }</div>`
         )
@@ -271,24 +279,24 @@
 
     const naiveStatus =
       dispatchResult.naiveTotalMin > 60
-        ? `<span class="wf-fail">${dispatchResult.naiveTotalMin}m ✕ ${t.missedBy(dispatchResult.naiveTotalMin - 60)}</span>`
-        : `<span class="wf-pass">${dispatchResult.naiveTotalMin}m ✓</span>`;
+        ? `<span class="wf-fail">${dispatchResult.naiveTotalMin}m (${t.missedBy(dispatchResult.naiveTotalMin - 60)})</span>`
+        : `<span class="wf-pass">${dispatchResult.naiveTotalMin}m</span>`;
 
     const rtStatus =
       dispatchResult.totalMin <= 60
-        ? `<span class="wf-pass">${dispatchResult.totalMin}m ✓ (${t.savedInside(60 - dispatchResult.totalMin)})</span>`
-        : `<span class="wf-fail">${dispatchResult.totalMin}m ✕ (${t.missedBy(dispatchResult.totalMin - 60)})</span>`;
+        ? `<span class="wf-pass">${dispatchResult.totalMin}m (${t.savedInside(60 - dispatchResult.totalMin)})</span>`
+        : `<span class="wf-fail">${dispatchResult.totalMin}m (${t.missedBy(dispatchResult.totalMin - 60)})</span>`;
 
     const modeChip =
       dispatchResult.mode === 'STABILIZE_FIRST'
-        ? `<span class="badge badge-amber">${t.stabilizeLabel}: ${dispatchResult.stopover ? dispatchResult.stopover.shortName : 'CHC'}</span>`
-        : `<span class="badge badge-teal">${t.directLabel}: ${dispatchResult.primary ? dispatchResult.primary.shortName : 'L1'}</span>`;
+        ? `<span class="tag tag-amber">${t.stabilizeLabel}: ${dispatchResult.stopover ? dispatchResult.stopover.shortName : 'CHC'}</span>`
+        : `<span class="tag tag-accent">${t.directLabel}: ${dispatchResult.primary ? dispatchResult.primary.shortName : 'L1'}</span>`;
 
     return `
       <div class="wf-card-inner">
         <div class="wf-head-meta">
           ${modeChip}
-          <span class="small muted">Scale: 0 – ${maxMin} min</span>
+          <span class="meta-count mono">0–${maxMin}m</span>
         </div>
         <div class="wf-chart">
           <div class="wf-limit-line" style="left:${limitPct}">

@@ -94,8 +94,10 @@
   function setServerBadge(online) {
     state.serverOnline = online;
     const pill = $('serverStatusPill');
-    pill.textContent = online ? 'Ready' : 'Offline Ready';
-    pill.className = `pill ${online ? 'pill-online' : 'pill-offline'}`;
+    const txt = pill.querySelector('.status-text');
+    if (txt) txt.textContent = online ? 'Online' : 'Offline fallback';
+    else pill.textContent = online ? 'Online' : 'Offline fallback';
+    pill.className = `status-inline ${online ? 'is-online' : 'is-offline'}`;
   }
 
   function showBanner(msg, kind) {
@@ -327,22 +329,21 @@
     const note = $('shockIndexNote');
     if (si.value === null) {
       badge.textContent = 'Check: —';
-      badge.className = 'badge badge-muted';
-      note.textContent = 'Type both numbers. If Heart Rate is near or higher than Blood Pressure, we upgrade the hospital for safety.';
+      badge.className = 'tag tag-muted';
+      note.textContent = 'Ratio above 0.90 upgrades to Level 1 trauma care';
+      note.className = 'card-sub vitals-note';
     } else if (si.alert) {
       badge.textContent = `Warning (${si.value.toFixed(2)})`;
-      badge.className = 'badge badge-red';
+      badge.className = 'tag tag-red';
       note.textContent = t.siWarn;
-      note.style.color = 'var(--red)';
-      note.style.fontWeight = '700';
+      note.className = 'card-sub vitals-note is-warn';
       return;
     } else {
       badge.textContent = `Steady (${si.value.toFixed(2)})`;
-      badge.className = 'badge badge-green';
+      badge.className = 'tag tag-green';
       note.textContent = t.siNormal;
+      note.className = 'card-sub vitals-note';
     }
-    note.style.color = '';
-    note.style.fontWeight = '';
   }
 
   function recomputeAndRender(detectDiversion) {
@@ -359,8 +360,8 @@
     state.activePrimaryId = newPrimaryId;
 
     if (detectDiversion && prevPrimaryId && newPrimaryId && prevPrimaryId !== newPrimaryId) {
-      const msg = `Route changed! Switching from ${prevPrimaryId} to ${res.primary.shortName || newPrimaryId} (${res.totalMin} min).`;
-      state.diversionEvents.unshift({ timestamp: new Date().toISOString(), from: prevPrimaryId, to: newPrimaryId, reason: 'Hospital sent status update' });
+      const msg = `Route changed — switched from ${prevPrimaryId} to ${res.primary.shortName || newPrimaryId} (${res.totalMin} min)`;
+      state.diversionEvents.unshift({ timestamp: new Date().toISOString(), from: prevPrimaryId, to: newPrimaryId, reason: 'Hospital status update' });
       showBanner(msg, 'divert');
     }
 
@@ -377,32 +378,32 @@
   }
 
   function renderHeroResult(res) {
-    const levelLabel = res.level === 'L1' ? 'Very Urgent' : res.level === 'L2' ? 'Urgent' : 'Minor';
+    const levelLabel = res.level === 'L1' ? 'Very urgent (L1)' : res.level === 'L2' ? 'Urgent (L2)' : 'Minor (L3)';
     const lvlBadge = $('heroLevelBadge');
     lvlBadge.textContent = levelLabel;
-    lvlBadge.className = `badge ${res.level === 'L1' ? 'badge-red' : res.level === 'L2' ? 'badge-amber' : 'badge-teal'}`;
+    lvlBadge.className = `tag ${res.level === 'L1' ? 'tag-red' : res.level === 'L2' ? 'tag-amber' : 'tag-accent'}`;
 
     const p = res.primary;
     const saved = res.minutesSavedVsNaive;
     const margin = res.goldenHourMarginMin;
-    const hospKind = p ? (p.tpl === 'L1' ? 'full trauma hospital' : p.tpl === 'L2' ? 'district hospital' : 'local clinic') : 'hospital';
+    const hospKind = p ? (p.tpl === 'L1' ? 'full trauma centre' : p.tpl === 'L2' ? 'district hospital' : 'local clinic') : 'hospital';
     const modeText =
       res.mode === 'STABILIZE_FIRST'
-        ? `Quick first-aid stop at ${escapeHtml(res.stopover ? res.stopover.shortName : 'local clinic')} (${res.stopover ? res.stopover.driveMin : 0} min) → then ${escapeHtml(p ? p.shortName : 'big hospital')}`
-        : `Go straight to this ready ${hospKind}`;
+        ? `Stabilize first at ${escapeHtml(res.stopover ? res.stopover.shortName : 'clinic')} (${res.stopover ? res.stopover.driveMin : 0}m) then transfer to ${escapeHtml(p ? p.shortName : 'trauma centre')}`
+        : `Direct route to ready ${hospKind}`;
 
     $('heroResultBody').innerHTML = `
       <div class="hero-dest">
         <div>
           <div class="hero-dest-name">${escapeHtml(p ? p.shortName || p.name : 'No hospital found')}</div>
-          <div class="small muted">${modeText}</div>
+          <div class="card-sub">${modeText}</div>
         </div>
         <div class="hero-dest-eta">${res.totalMin} min</div>
       </div>
       <div class="btn-row">
-        <span class="badge ${res.withinGoldenHour ? 'badge-green' : 'badge-red'}">${res.withinGoldenHour ? `✓ ${margin} min to spare` : `✕ ${Math.abs(margin)} min late`}</span>
-        <span class="badge badge-teal">Saves ${Math.max(0, saved)} min vs nearest clinic (${res.naiveTotalMin} min)</span>
-        <span class="badge badge-navy">${res.mode === 'STABILIZE_FIRST' ? 'Quick Stop First' : 'Direct Trip'}</span>
+        <span class="tag ${res.withinGoldenHour ? 'tag-green' : 'tag-red'}">${res.withinGoldenHour ? `${margin} min margin` : `${Math.abs(margin)} min over 60m`}</span>
+        <span class="tag tag-accent">Saves ${Math.max(0, saved)} min vs nearest (${res.naiveTotalMin} min)</span>
+        <span class="tag tag-muted">${res.mode === 'STABILIZE_FIRST' ? 'Stabilize first' : 'Direct'}</span>
       </div>
       ${res.warnings.length ? `<div class="warn-item">${escapeHtml(res.warnings[0])}</div>` : ''}
     `;
@@ -425,16 +426,16 @@
 
   function renderDispatchSummary(res) {
     const modeBadge = $('dispatchModeBadge');
-    modeBadge.textContent = res.mode === 'STABILIZE_FIRST' ? 'Quick Stop First' : 'Straight There';
-    modeBadge.className = `badge ${res.mode === 'STABILIZE_FIRST' ? 'badge-amber' : 'badge-teal'}`;
+    modeBadge.textContent = res.mode === 'STABILIZE_FIRST' ? 'Stabilize first' : 'Direct';
+    modeBadge.className = `tag ${res.mode === 'STABILIZE_FIRST' ? 'tag-amber' : 'tag-accent'}`;
     const p = res.primary;
     const b = res.backup;
-    const levelLabel = res.level === 'L1' ? 'Very Urgent' : res.level === 'L2' ? 'Urgent' : 'Minor';
+    const levelLabel = res.level === 'L1' ? 'L1' : res.level === 'L2' ? 'L2' : 'L3';
     $('dispatchSummary').innerHTML = `
-      <div class="kpi-tile"><div class="label">Chosen Hospital (${levelLabel})</div><div class="val">${escapeHtml(p ? p.shortName : 'None')}</div><div class="sub">${p ? `Total score ${res.breakdown.effectiveScore}` : ''}</div></div>
-      <div class="kpi-tile"><div class="label">Expected Arrival</div><div class="val">${res.totalMin} min <span class="small muted">vs ${res.naiveTotalMin} min nearest</span></div><div class="sub">Saves ${Math.max(0, res.minutesSavedVsNaive)} min</div></div>
-      <div class="kpi-tile"><div class="label">Time Breakdown</div><div class="val" style="font-size:13px;">${res.breakdown.drive}m drive + ${res.breakdown.wait}m wait + ${res.breakdown.stale}m old info</div><div class="sub">Backup risk: +${res.breakdown.divert}</div></div>
-      <div class="kpi-tile"><div class="label">Backup Hospital</div><div class="val">${escapeHtml(b ? b.shortName : 'None')}</div><div class="sub">${res.stopover ? `First stop: ${escapeHtml(res.stopover.shortName)}` : 'Ready if first does not reply'}</div></div>
+      <div class="kpi-tile"><div class="label">Primary hospital (${levelLabel})</div><div class="val">${escapeHtml(p ? p.shortName : 'None')}</div><div class="sub">${p ? `Score ${res.breakdown.effectiveScore}` : ''}</div></div>
+      <div class="kpi-tile"><div class="label">Expected arrival</div><div class="val">${res.totalMin} min <span class="meta-count">vs ${res.naiveTotalMin}m nearest</span></div><div class="sub">Saves ${Math.max(0, res.minutesSavedVsNaive)} min</div></div>
+      <div class="kpi-tile"><div class="label">Time breakdown</div><div class="val val-compact">${res.breakdown.drive}m drive + ${res.breakdown.wait}m wait + ${res.breakdown.stale}m stale</div><div class="sub">Diversion risk: +${res.breakdown.divert}</div></div>
+      <div class="kpi-tile"><div class="label">Backup hospital</div><div class="val">${escapeHtml(b ? b.shortName : 'None')}</div><div class="sub">${res.stopover ? `Stopover: ${escapeHtml(res.stopover.shortName)}` : 'Standby if primary misses ACK'}</div></div>
     `;
     $('warningList').innerHTML = res.warnings.map((w) => `<div class="warn-item">${escapeHtml(w)}</div>`).join('');
   }
@@ -443,7 +444,7 @@
     $('outboundSmsText').textContent = res.smsText || '—';
     const len = (res.smsText || '').length;
     $('smsCharCount').textContent = `${len} / ${C.SMS_CONSTANTS.MAX_CHARS} chars`;
-    $('smsCharCount').style.color = len <= C.SMS_CONSTANTS.MAX_CHARS ? 'var(--green)' : 'var(--red)';
+    $('smsCharCount').style.color = len <= C.SMS_CONSTANTS.MAX_CHARS ? 'var(--positive)' : 'var(--negative)';
   }
 
   function renderCorridorSvg(res) {
@@ -452,7 +453,7 @@
     const lons = state.hospitals.map((h) => h.lon).concat([res.crashLoc.lon]);
     const minLat = Math.min(...lats) - 0.04, maxLat = Math.max(...lats) + 0.04;
     const minLon = Math.min(...lons) - 0.05, maxLon = Math.max(...lons) + 0.05;
-    const W = 640, H = 270, padX = 48, padY = 30;
+    const W = 640, H = 270, padX = 48, padY = 32;
     const project = (pt) => ({
       x: Math.round(padX + ((pt.lon - minLon) / (maxLon - minLon || 1)) * (W - padX * 2)),
       y: Math.round(H - padY - ((pt.lat - minLat) / (maxLat - minLat || 1)) * (H - padY * 2)),
@@ -463,58 +464,58 @@
     ].map(project).map((p) => `${p.x},${p.y}`).join(' ');
     const crashPt = project(res.crashLoc);
     const parts = [
-      `<polyline points="${highwayPts}" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />`,
-      `<polyline points="${highwayPts}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 8" />`,
-      `<text x="16" y="22" fill="#94a3b8" font-size="11" font-family="ui-monospace, monospace">NH-16 KHORDHA → BHUBANESWAR → CUTTACK</text>`,
+      `<polyline points="${highwayPts}" fill="none" stroke="#d8d0c3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />`,
+      `<polyline points="${highwayPts}" fill="none" stroke="#9a8f7f" stroke-width="1.25" stroke-dasharray="7 7" />`,
+      `<text x="16" y="22" fill="#7b7266" font-size="11" font-family="IBM Plex Mono, monospace">NH-16 Khordha — Bhubaneswar — Cuttack</text>`,
     ];
     if (res.backup) {
       const bp = project(res.backup);
-      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${bp.x}" y2="${bp.y}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" opacity="0.7" />`);
+      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${bp.x}" y2="${bp.y}" stroke="#b45309" stroke-width="1.75" stroke-dasharray="5 4" opacity="0.65" />`);
     }
     if (res.mode === 'STABILIZE_FIRST' && res.stopover && res.primary) {
       const sp = project(res.stopover), pp = project(res.primary);
-      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${sp.x}" y2="${sp.y}" stroke="#f59e0b" stroke-width="4" stroke-dasharray="7 4" />`);
-      parts.push(`<line x1="${sp.x}" y1="${sp.y}" x2="${pp.x}" y2="${pp.y}" stroke="#2dd4bf" stroke-width="4" />`);
+      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${sp.x}" y2="${sp.y}" stroke="#b45309" stroke-width="3" stroke-dasharray="6 4" />`);
+      parts.push(`<line x1="${sp.x}" y1="${sp.y}" x2="${pp.x}" y2="${pp.y}" stroke="#0f6e66" stroke-width="3" />`);
     } else if (res.primary) {
       const pp = project(res.primary);
-      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${pp.x}" y2="${pp.y}" stroke="#2dd4bf" stroke-width="4" />`);
+      parts.push(`<line x1="${crashPt.x}" y1="${crashPt.y}" x2="${pp.x}" y2="${pp.y}" stroke="#0f6e66" stroke-width="3" />`);
     }
     for (const c of res.rankedCandidates) {
       const pt = project(c.hospital);
       const isPrimary = res.primary && c.id === res.primary.id;
-      const fill = c.freshnessTier === 'FRESH' ? '#16a34a' : c.freshnessTier === 'AGING' ? '#d97706' : '#dc2626';
-      if (isPrimary) parts.push(`<circle cx="${pt.x}" cy="${pt.y}" r="16" fill="none" stroke="#2dd4bf" stroke-width="2" />`);
-      parts.push(`<circle cx="${pt.x}" cy="${pt.y}" r="${isPrimary ? 10 : 6.5}" fill="${fill}" stroke="#fff" stroke-width="2" />`);
+      const fill = c.freshnessTier === 'FRESH' ? '#16803d' : c.freshnessTier === 'AGING' ? '#d97706' : '#c42b2b';
+      if (isPrimary) parts.push(`<circle cx="${pt.x}" cy="${pt.y}" r="14" fill="none" stroke="#0f6e66" stroke-width="1.75" />`);
+      parts.push(`<circle cx="${pt.x}" cy="${pt.y}" r="${isPrimary ? 8.5 : 5.5}" fill="${fill}" stroke="#fdfbf7" stroke-width="1.75" />`);
       const labelY = c.id === 'CAPITAL' ? pt.y + 18 : pt.y - 12;
       const anchor = pt.x > W - 115 ? 'end' : 'middle';
-      parts.push(`<text x="${pt.x}" y="${labelY}" text-anchor="${anchor}" fill="${isPrimary ? '#5eead4' : '#e2e8f0'}" font-size="${isPrimary ? 11.5 : 10}" font-weight="${isPrimary ? 700 : 500}">${escapeHtml(c.shortName)}${c.hospital.ct === 0 ? ' (CT0)' : ''}</text>`);
+      parts.push(`<text x="${pt.x}" y="${labelY}" text-anchor="${anchor}" fill="${isPrimary ? '#0f6e66' : '#5e554a'}" font-size="${isPrimary ? 11.5 : 10}" font-weight="${isPrimary ? 600 : 400}" font-family="Instrument Sans, sans-serif">${escapeHtml(c.shortName)}${c.hospital.ct === 0 ? ' (no CT)' : ''}</text>`);
     }
-    parts.push(`<circle cx="${crashPt.x}" cy="${crashPt.y}" r="14" fill="#ef4444" opacity="0.28" />`);
-    parts.push(`<circle cx="${crashPt.x}" cy="${crashPt.y}" r="6.5" fill="#ef4444" stroke="#fff" stroke-width="2" />`);
-    parts.push(`<text x="${crashPt.x}" y="${crashPt.y + 22}" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">CRASH</text>`);
+    parts.push(`<circle cx="${crashPt.x}" cy="${crashPt.y}" r="13" fill="#c42b2b" opacity="0.16" />`);
+    parts.push(`<circle cx="${crashPt.x}" cy="${crashPt.y}" r="6" fill="#c42b2b" stroke="#fdfbf7" stroke-width="1.75" />`);
+    parts.push(`<text x="${crashPt.x}" y="${crashPt.y + 22}" text-anchor="middle" fill="#c42b2b" font-size="11" font-weight="500" font-family="IBM Plex Mono, monospace">Crash</text>`);
     svg.innerHTML = parts.join('');
   }
 
   function renderHospitalTable(res) {
-    const capNames = { CT: 'CT Scan', NS: 'Brain Surgeon', BLD: 'Blood', ICU: 'ICU', PICU: 'Child Care', OB: 'Maternity' };
+    const capNames = { CT: 'CT Scan', NS: 'Neuro', BLD: 'Blood', ICU: 'ICU', PICU: 'PICU', OB: 'Maternity' };
     $('hospitalTableBody').innerHTML = res.rankedCandidates
       .map((c) => {
         const h = c.hospital;
         const isPrimary = res.primary && c.id === res.primary.id;
         const isBackup = res.backup && c.id === res.backup.id;
-        const tierBadge = c.freshnessTier === 'FRESH' ? 'badge-green' : c.freshnessTier === 'AGING' ? 'badge-amber' : 'badge-red';
-        const tierWord = c.freshnessTier === 'FRESH' ? 'Recent' : c.freshnessTier === 'AGING' ? 'Older' : 'Out of date';
-        const hospKind = h.tpl === 'L1' ? 'Full Trauma' : h.tpl === 'L2' ? 'District' : 'Local Clinic';
+        const tierBadge = c.freshnessTier === 'FRESH' ? 'tag-green' : c.freshnessTier === 'AGING' ? 'tag-amber' : 'tag-red';
+        const tierWord = c.freshnessTier === 'FRESH' ? 'Fresh' : c.freshnessTier === 'AGING' ? 'Aging' : 'Stale';
+        const hospKind = h.tpl === 'L1' ? 'Trauma L1' : h.tpl === 'L2' ? 'District L2' : 'Clinic L3';
         const cap = (l, on) => `<span class="cap-chip ${on ? 'cap-on' : 'cap-off'}">${l}</span>`;
         const missText = c.missingCaps.map((k) => capNames[k] || k).join(', ');
-        const st = isPrimary ? '<span class="badge badge-teal">Best Choice</span>' : isBackup ? '<span class="badge badge-amber">Backup</span>' : c.eligible ? '<span class="badge badge-muted">Ready</span>' : `<span class="badge badge-red">No ${escapeHtml(missText)}</span>`;
+        const st = isPrimary ? '<span class="tag tag-accent">Primary</span>' : isBackup ? '<span class="tag tag-amber">Backup</span>' : c.eligible ? '<span class="tag tag-muted">Eligible</span>' : `<span class="tag tag-red">Missing ${escapeHtml(missText)}</span>`;
         return `<tr class="${isPrimary ? 'row-primary' : isBackup ? 'row-backup' : ''}">
-          <td><strong>${escapeHtml(c.shortName)}</strong> <span class="badge badge-navy">${hospKind}</span></td>
-          <td>${cap('CT Scan', h.ct > 0)}${cap('Surgeon', h.neuro > 0)}${cap('Blood', h.blood > 0)}${cap('ICU: ' + h.icuBeds, h.icuBeds > 0)}</td>
-          <td><span class="badge ${tierBadge}">${tierWord} (${escapeHtml(c.heartbeatAgeText)})</span></td>
-          <td>${c.driveMin} min</td><td>${c.erWaitMin} min</td>
-          <td>+${c.stalenessPenalty} min</td><td>+${c.diversionRisk}</td>
-          <td><strong>${c.effectiveScore}</strong></td><td>${st}</td>
+          <td><strong>${escapeHtml(c.shortName)}</strong> <span class="meta-count mono">${hospKind}</span></td>
+          <td>${cap('CT', h.ct > 0)}${cap('Neuro', h.neuro > 0)}${cap('Blood', h.blood > 0)}${cap('ICU ' + h.icuBeds, h.icuBeds > 0)}</td>
+          <td><span class="tag ${tierBadge}">${tierWord} (${escapeHtml(c.heartbeatAgeText)})</span></td>
+          <td class="mono">${c.driveMin}m</td><td class="mono">${c.erWaitMin}m</td>
+          <td class="mono">+${c.stalenessPenalty}m</td><td class="mono">+${c.diversionRisk}</td>
+          <td class="mono"><strong>${c.effectiveScore}</strong></td><td>${st}</td>
         </tr>`;
       }).join('');
   }
@@ -522,21 +523,21 @@
   function renderOutbox() {
     const items = outbox.list();
     $('outboxCountBadge').textContent = `${items.length} waiting`;
-    $('outboxCountBadge').className = `badge ${items.length > 0 ? 'badge-red' : 'badge-muted'}`;
+    $('outboxCountBadge').className = items.length > 0 ? 'tag tag-red' : 'mono meta-count';
     $('outboxList').innerHTML = items.length
-      ? items.map((q) => `<div class="queue-item"><span class="mono">${escapeHtml(q.smsText)}</span><span class="badge badge-amber">Waiting</span></div>`).join('')
-      : `<p class="muted small">No waiting messages. Choose <strong>No Signal</strong> above and send an alert to test saving messages offline.</p>`;
+      ? items.map((q) => `<div class="queue-item"><span class="mono">${escapeHtml(q.smsText)}</span><span class="tag tag-amber">Queued</span></div>`).join('')
+      : `<p class="card-sub">No queued messages. Switch signal to No signal and send an alert to test offline buffering.</p>`;
   }
 
   function renderSmsLog() {
     $('smsLogCount').textContent = `${state.smsLog.length} messages`;
     $('smsLogList').innerHTML = state.smsLog.length
       ? state.smsLog.map((it) => {
-          const typeWord = it.type === 'ACK' ? 'Reply' : it.type === 'ESCALATION' ? 'Backup Alert' : it.type === 'HB' ? 'Update' : it.type === 'QUEUED' ? 'Saved' : 'Alert';
-          const cls = it.type === 'ACK' ? 'badge-green' : it.type === 'ESCALATION' ? 'badge-red' : it.direction === 'INBOUND' ? 'badge-blue' : 'badge-navy';
-          return `<div class="log-item"><div style="min-width:0;"><span class="badge ${cls}">${typeWord}</span> <span class="mono" style="word-break:break-all;">${escapeHtml(it.summary || it.raw || '')}</span></div><span class="muted mono">${escapeHtml((it.timestamp || '').slice(11, 19))}</span></div>`;
+          const typeWord = it.type === 'ACK' ? 'ACK' : it.type === 'ESCALATION' ? 'Escalated' : it.type === 'HB' ? 'Heartbeat' : it.type === 'QUEUED' ? 'Queued' : 'Sent';
+          const cls = it.type === 'ACK' ? 'tag-green' : it.type === 'ESCALATION' ? 'tag-red' : it.direction === 'INBOUND' ? 'tag-accent' : 'tag-muted';
+          return `<div class="log-item"><div class="log-item-main"><span class="tag ${cls}">${typeWord}</span> <span class="mono log-item-text">${escapeHtml(it.summary || it.raw || '')}</span></div><span class="meta-count mono">${escapeHtml((it.timestamp || '').slice(11, 19))}</span></div>`;
         }).join('')
-      : '<p class="muted small">No messages sent yet.</p>';
+      : '<p class="card-sub">No messages sent yet.</p>';
   }
 
   function stopCountdown() {
@@ -545,29 +546,29 @@
 
   function renderAckState(ackState) {
     const badge = $('ackStateBadge'), txt = $('ackTimerText'), ackBtn = $('simulateAckBtn'), cancelBtn = $('cancelTimerBtn');
-    if (!ackState) { badge.textContent = 'READY'; badge.className = 'badge badge-muted'; ackBtn.disabled = true; cancelBtn.disabled = true; return; }
+    if (!ackState) { badge.textContent = 'Ready'; badge.className = 'tag tag-muted'; ackBtn.disabled = true; cancelBtn.disabled = true; return; }
     if (ackState.status === 'SENT_UNCONFIRMED') {
-      badge.textContent = 'Waiting for Reply'; badge.className = 'badge badge-amber';
+      badge.textContent = 'Awaiting ACK'; badge.className = 'tag tag-amber';
       ackBtn.disabled = false; cancelBtn.disabled = false; stopCountdown();
       const tick = () => {
         const rem = Math.max(0, Math.ceil((ackState.deadlineMs - Date.now()) / 1000));
-        txt.textContent = `Waiting for ${ackState.hospitalId} to reply — calls backup in ${rem}s`;
+        txt.textContent = `Awaiting ${ackState.hospitalId} reply — backup escalates in ${rem}s`;
       };
       tick();
       state.countdownHandle = setInterval(tick, 250);
     } else if (ackState.status === 'CONFIRMED') {
       stopCountdown();
-      badge.textContent = 'Hospital Ready ✓'; badge.className = 'badge badge-green';
+      badge.textContent = 'Confirmed'; badge.className = 'tag tag-green';
       ackBtn.disabled = true; cancelBtn.disabled = true;
-      txt.textContent = `Great! ${ackState.hospitalId} confirmed the room is ready.`;
+      txt.textContent = `${ackState.hospitalId} confirmed trauma bay ready`;
     } else if (ackState.status === 'ESCALATED_UNCONFIRMED') {
       stopCountdown();
-      badge.textContent = 'No Reply — Backup Alerted'; badge.className = 'badge badge-red';
+      badge.textContent = 'Escalated'; badge.className = 'tag tag-red';
       ackBtn.disabled = false; cancelBtn.disabled = true;
-      txt.textContent = `No reply yet. Called backup phone & kept ${ackState.backupName || 'backup hospital'} ready.`;
-      appendLog({ direction: 'SYSTEM', type: 'ESCALATION', refId: ackState.refId, summary: `No reply for #${ackState.refId} — backup phone alerted.` });
+      txt.textContent = `No reply — backup phone alerted and ${ackState.backupName || 'backup hospital'} placed on standby`;
+      appendLog({ direction: 'SYSTEM', type: 'ESCALATION', refId: ackState.refId, summary: `No reply for #${ackState.refId} — backup phone alerted` });
       apiPost('/api/sms/ack', { refId: ackState.refId, hospitalId: ackState.hospitalId, backupId: ackState.backupId, action: 'escalate' });
-      showBanner(`No reply from ${ackState.hospitalId} — calling their backup phone and keeping ${ackState.backupName || 'the next hospital'} ready!`, 'warn');
+      showBanner(`No reply from ${ackState.hospitalId} — calling backup phone and holding ${ackState.backupName || 'the next hospital'} on standby`, 'warn');
     }
   }
 
@@ -593,11 +594,11 @@
     if (state.signal === 'DEAD_ZONE') {
       outbox.enqueue(payload);
       renderOutbox();
-      appendLog({ direction: 'OUTBOUND', type: 'QUEUED', refId: payload.refId, raw: payload.smsText, summary: 'Saved on phone — waiting for signal' });
-      showBanner(`No phone signal right now — message #${payload.refId} is safely saved and will send automatically when signal comes back.`, 'warn');
+      appendLog({ direction: 'OUTBOUND', type: 'QUEUED', refId: payload.refId, raw: payload.smsText, summary: 'Queued offline — awaiting signal' });
+      showBanner(`No signal — alert #${payload.refId} buffered and will flush automatically on signal return`, 'warn');
       return;
     }
-    showBanner(`Alert #${res.refId} sent to ${res.primary.shortName}!`, 'ok');
+    showBanner(`Alert #${res.refId} sent to ${res.primary.shortName}`, 'ok');
     sendOutboundSmsNow(payload, false);
   }
 
@@ -606,13 +607,13 @@
     state.signal = newSignal;
     document.querySelectorAll('[data-signal]').forEach((b) => b.classList.toggle('active', b.dataset.signal === newSignal));
     if (!silent && prev === 'DEAD_ZONE' && newSignal !== 'DEAD_ZONE') {
-      const flushed = outbox.flush((it) => appendLog({ direction: 'OUTBOUND', type: 'RT1', refId: it.refId, raw: it.smsText, summary: 'Sent when signal returned' }));
+      const flushed = outbox.flush((it) => appendLog({ direction: 'OUTBOUND', type: 'RT1', refId: it.refId, raw: it.smsText, summary: 'Flushed on signal return' }));
       renderOutbox();
       if (flushed.length > 0) {
         apiPost('/api/state/sync', { messages: flushed });
         const last = flushed[flushed.length - 1];
         sendOutboundSmsNow({ refId: last.refId, hospitalId: last.hospitalId, hospitalName: last.hospitalId, smsText: last.smsText }, true);
-        showBanner(`Signal is back! Sent ${flushed.length} waiting message(s) automatically.`, 'ok');
+        showBanner(`Signal restored — flushed ${flushed.length} queued message(s)`, 'ok');
       }
     }
     updateReplayPreview();
@@ -654,34 +655,34 @@
     else edgeEl.classList.add('hidden');
     const n = res.naive, r = res.rightTrauma;
     $('surgeCompareGrid').innerHTML = `
-      <div class="compare-card compare-naive"><h3>Sending Everyone to ${escapeHtml(res.naiveTarget)} <span class="badge badge-red">Crowded</span></h3>
+      <div class="compare-card compare-naive"><h3>All to ${escapeHtml(res.naiveTarget)} <span class="tag tag-red">Overloaded</span></h3>
         <div class="compare-stats">
-          <div class="compare-stat"><div class="big">${n.withinGoldenHour}/${n.totalVictims}</div><div class="lbl">Inside 60 min (${n.goldenHourPct}%)</div></div>
-          <div class="compare-stat"><div class="big">${n.breachedGoldenHour}</div><div class="lbl">Too Late</div></div>
-          <div class="compare-stat"><div class="big">${n.maxCtWaitMin}m</div><div class="lbl">Longest Wait</div></div>
-          <div class="compare-stat"><div class="big">${n.medianTotalMin}m</div><div class="lbl">Typical Time</div></div>
+          <div class="compare-stat"><div class="big">${n.withinGoldenHour}/${n.totalVictims}</div><div class="lbl">Inside 60m (${n.goldenHourPct}%)</div></div>
+          <div class="compare-stat"><div class="big">${n.breachedGoldenHour}</div><div class="lbl">Over 60m</div></div>
+          <div class="compare-stat"><div class="big">${n.maxCtWaitMin}m</div><div class="lbl">Peak wait</div></div>
+          <div class="compare-stat"><div class="big">${n.medianTotalMin}m</div><div class="lbl">Median time</div></div>
         </div></div>
-      <div class="compare-card compare-rt"><h3>RightTrauma Shared Plan <span class="badge badge-teal">+${res.deltaGoldenHourSaved} More Saved</span></h3>
+      <div class="compare-card compare-rt"><h3>RightTrauma balanced <span class="tag tag-accent">+${res.deltaGoldenHourSaved} saved</span></h3>
         <div class="compare-stats">
-          <div class="compare-stat"><div class="big">${r.withinGoldenHour}/${r.totalVictims}</div><div class="lbl">Inside 60 min (${r.goldenHourPct}%)</div></div>
-          <div class="compare-stat"><div class="big">${r.breachedGoldenHour}</div><div class="lbl">Too Late</div></div>
-          <div class="compare-stat"><div class="big">${r.maxCtWaitMin}m</div><div class="lbl">Longest Wait (-${res.deltaMaxWaitReductionMin}m)</div></div>
-          <div class="compare-stat"><div class="big">${r.medianTotalMin}m</div><div class="lbl">Typical Time</div></div>
+          <div class="compare-stat"><div class="big">${r.withinGoldenHour}/${r.totalVictims}</div><div class="lbl">Inside 60m (${r.goldenHourPct}%)</div></div>
+          <div class="compare-stat"><div class="big">${r.breachedGoldenHour}</div><div class="lbl">Over 60m</div></div>
+          <div class="compare-stat"><div class="big">${r.maxCtWaitMin}m</div><div class="lbl">Peak wait (-${res.deltaMaxWaitReductionMin}m)</div></div>
+          <div class="compare-stat"><div class="big">${r.medianTotalMin}m</div><div class="lbl">Median time</div></div>
         </div></div>`;
     const maxA = Math.max(1, ...r.hospitalLoads.map((h) => h.assignedCount));
     $('surgeLoadBars').innerHTML = r.hospitalLoads.map((h) => {
       const w = (cnt) => `${Math.round((cnt / maxA) * 100)}%`;
       return `<div class="load-row"><div><strong>${escapeHtml(h.shortName)}</strong></div>
         <div class="load-track"><div class="seg-l1" style="width:${w(h.l1)}"></div><div class="seg-l2" style="width:${w(h.l2)}"></div><div class="seg-l3" style="width:${w(h.l3)}"></div></div>
-        <div class="small">${h.assignedCount} people · ${h.finalErWaitMin}m</div></div>`;
+        <div class="meta-count mono">${h.assignedCount} pts · ${h.finalErWaitMin}m</div></div>`;
     }).join('');
     $('surgeVictimBody').innerHTML = r.assignments.map((a, i) => {
       const na = n.assignments[i];
-      const lbl = a.level === 'L1' ? 'Very Urgent' : a.level === 'L2' ? 'Serious' : 'Minor';
-      const badge = a.level === 'L1' ? 'badge-red' : a.level === 'L2' ? 'badge-amber' : 'badge-teal';
-      return `<tr><td>Person ${i + 1}</td><td><span class="badge ${badge}">${lbl}</span></td>
-        <td>${escapeHtml(na.hospitalShortName)} · <strong style="color:${na.withinGoldenHour ? 'var(--green)' : 'var(--red)'}">${na.totalMin} min</strong></td>
-        <td>${escapeHtml(a.hospitalShortName)} · <strong style="color:${a.withinGoldenHour ? 'var(--green)' : 'var(--red)'}">${a.totalMin} min</strong></td></tr>`;
+      const lbl = a.level === 'L1' ? 'Very urgent' : a.level === 'L2' ? 'Serious' : 'Minor';
+      const badge = a.level === 'L1' ? 'tag-red' : a.level === 'L2' ? 'tag-amber' : 'tag-accent';
+      return `<tr><td>Patient ${i + 1}</td><td><span class="tag ${badge}">${lbl}</span></td>
+        <td>${escapeHtml(na.hospitalShortName)} · <strong style="color:${na.withinGoldenHour ? 'var(--positive)' : 'var(--negative)'}">${na.totalMin}m</strong></td>
+        <td>${escapeHtml(a.hospitalShortName)} · <strong style="color:${a.withinGoldenHour ? 'var(--positive)' : 'var(--negative)'}">${a.totalMin}m</strong></td></tr>`;
     }).join('');
   }
 
@@ -695,9 +696,9 @@
     const curr = G.analyzeCorridor(state.hospitals, state.env, opts);
     $('gapSvgWrap').innerHTML = G.renderGapSvg(curr);
     $('gapStatsRow').innerHTML = `
-      <div class="kpi-tile"><div class="label">Green (Fast, 40 min or less)</div><div class="val" style="color:var(--green)">${curr.km.green} km</div><div class="sub">${curr.counts.green} of ${curr.sampleCount} road spots</div></div>
-      <div class="kpi-tile"><div class="label">Yellow (Quick Stop First)</div><div class="val" style="color:var(--amber)">${curr.km.amber} km</div><div class="sub">${curr.counts.amber} of ${curr.sampleCount} road spots</div></div>
-      <div class="kpi-tile"><div class="label">Red (Too Slow, over 60 min)</div><div class="val" style="color:var(--red)">${curr.km.red} km</div><div class="sub">${curr.counts.red} of ${curr.sampleCount} road spots</div></div>
+      <div class="kpi-tile"><div class="label">Green (40 min or less)</div><div class="val" style="color:var(--positive)">${curr.km.green} km</div><div class="sub">${curr.counts.green} of ${curr.sampleCount} points</div></div>
+      <div class="kpi-tile"><div class="label">Amber (stabilize within 60 min)</div><div class="val" style="color:var(--warning)">${curr.km.amber} km</div><div class="sub">${curr.counts.amber} of ${curr.sampleCount} points</div></div>
+      <div class="kpi-tile"><div class="label">Red (over 60 min)</div><div class="val" style="color:var(--negative)">${curr.km.red} km</div><div class="sub">${curr.counts.red} of ${curr.sampleCount} points</div></div>
     `;
     $('cmoPolicyBanner').textContent = G.buildCmoRecommendation(base, curr, opts);
   }
@@ -712,16 +713,16 @@
     ];
     $('benchTableWrap').innerHTML = `
       <table class="data-table">
-        <thead><tr><th>Method</th><th>Typical Time</th><th>Slowest 5%</th><th>Reached in 60 Min (range)</th><th>Sent to Wrong Hospital</th><th>Wrong Trips Stopped</th><th>Sent More Care Than Needed</th></tr></thead>
+        <thead><tr><th>Policy</th><th>Median time</th><th>95th percentile</th><th>Within 60 min (95% CI)</th><th>Wrong-door referrals</th><th>Referral reduction</th><th>Over-triage</th></tr></thead>
         <tbody>
           ${rows.map(([label, r]) => `<tr class="${label === 'RightTrauma' ? 'row-primary' : ''}">
             <td><strong>${label}</strong></td>
-            <td>${r.medianMin} min</td>
-            <td>${r.p95Min} min</td>
-            <td><strong>${r.goldenHourPct}%</strong> <span class="muted">(${r.goldenHourCi95[0]}–${r.goldenHourCi95[1]}%)</span></td>
-            <td>${r.referralLoopPct}%</td>
-            <td>${label === 'Nearest Clinic First' ? '—' : `${r.referralReductionPct}% fewer`}</td>
-            <td>${r.overTriagePct}%</td>
+            <td class="mono">${r.medianMin}m</td>
+            <td class="mono">${r.p95Min}m</td>
+            <td class="mono"><strong>${r.goldenHourPct}%</strong> <span class="meta-count">(${r.goldenHourCi95[0]}–${r.goldenHourCi95[1]}%)</span></td>
+            <td class="mono">${r.referralLoopPct}%</td>
+            <td class="mono">${label === 'Nearest Clinic First' ? '—' : `${r.referralReductionPct}% fewer`}</td>
+            <td class="mono">${r.overTriagePct}%</td>
           </tr>`).join('')}
         </tbody>
       </table>`;
@@ -754,9 +755,9 @@
   function copyReplayLink() {
     const url = updateReplayPreview();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => showBanner('Share link copied! Anyone who opens it sees this exact test.', 'ok')).catch(() => showBanner(url, 'ok'));
+      navigator.clipboard.writeText(url).then(() => showBanner('Replay link copied', 'ok')).catch(() => showBanner(url, 'ok'));
     } else {
-      showBanner(`Share link: ${url}`, 'ok');
+      showBanner(`Replay link: ${url}`, 'ok');
     }
   }
 
@@ -769,7 +770,7 @@
     $('copyEdarBtn').onclick = () => {
       const txt = JSON.stringify(state.lastPolicyPacket.edarJson, null, 2);
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      $('copyEdarBtn').textContent = 'Copied!';
+      $('copyEdarBtn').textContent = 'Copied';
       setTimeout(() => { $('copyEdarBtn').textContent = 'Copy'; }, 1200);
     };
     $('printReceiptBtn').onclick = () => window.print();
@@ -880,8 +881,8 @@
     $('cancelTimerBtn').addEventListener('click', () => {
       if (state.ackTracker) state.ackTracker.cancel();
       stopCountdown();
-      $('ackStateBadge').textContent = 'Stopped'; $('ackStateBadge').className = 'badge badge-muted';
-      $('ackTimerText').textContent = 'Reply check stopped.';
+      $('ackStateBadge').textContent = 'Cancelled'; $('ackStateBadge').className = 'tag tag-muted';
+      $('ackTimerText').textContent = 'Reply timer stopped';
       $('simulateAckBtn').disabled = true; $('cancelTimerBtn').disabled = true;
     });
 

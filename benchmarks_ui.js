@@ -67,55 +67,55 @@
       const grid = [yMin, (yMin + yMax) / 2, yMax]
         .map((gv) => {
           const gy = scaleY(gv);
-          return `<line x1="${xOffset}" y1="${gy}" x2="${xOffset + plotW}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>
-            <text x="${xOffset - 6}" y="${gy + 4}" text-anchor="end" fill="#64748b" font-size="10">${Math.round(gv)}${yLabel}</text>`;
+          return `<line x1="${xOffset}" y1="${gy}" x2="${xOffset + plotW}" y2="${gy}" stroke="rgba(31,27,22,0.08)" stroke-width="1"/>
+            <text x="${xOffset - 8}" y="${gy + 4}" text-anchor="end" fill="#7b7266" font-size="10" font-family="IBM Plex Mono,monospace">${Math.round(gv)}${yLabel}</text>`;
         })
         .join('');
       const dots = pts
         .map((p) => {
           const cx = scaleX(p[xKey]);
           const cy = scaleY(p[metricKey]);
-          return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}" stroke="#fff" stroke-width="1.5"/>
-            <text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">${p[metricKey]}${yLabel}</text>
-            <text x="${cx}" y="${H - 18}" text-anchor="middle" fill="#475569" font-size="10">${p[xKey]}${xUnit}</text>`;
+          return `<circle cx="${cx}" cy="${cy}" r="4" fill="${color}" stroke="#fdfbf7" stroke-width="1.5"/>
+            <text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="#1f1b16" font-size="10" font-weight="500" font-family="IBM Plex Mono,monospace">${p[metricKey]}${yLabel}</text>
+            <text x="${cx}" y="${H - 16}" text-anchor="middle" fill="#5e554a" font-size="10" font-family="IBM Plex Mono,monospace">${p[xKey]}${xUnit}</text>`;
         })
         .join('');
       return `
-        <text x="${xOffset}" y="20" fill="#0f172a" font-size="12" font-weight="700">${title}</text>
+        <text x="${xOffset}" y="22" fill="#1f1b16" font-size="12" font-weight="500" font-family="Instrument Sans,system-ui,sans-serif">${title}</text>
         ${grid}
-        <line x1="${xOffset}" y1="${padT}" x2="${xOffset}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.2"/>
-        <line x1="${xOffset}" y1="${padT + plotH}" x2="${xOffset + plotW}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.2"/>
-        <polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.5"/>
+        <line x1="${xOffset}" y1="${padT}" x2="${xOffset}" y2="${padT + plotH}" stroke="rgba(31,27,22,0.22)" stroke-width="1"/>
+        <line x1="${xOffset}" y1="${padT + plotH}" x2="${xOffset + plotW}" y2="${padT + plotH}" stroke="rgba(31,27,22,0.22)" stroke-width="1"/>
+        <polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2"/>
         ${dots}
       `;
     }
 
     const p1 = panel(
-      'Old Hospital Info → Wrong Hospital Trips',
+      'Old Hospital Info vs wrong-door referrals',
       data.staleSweep,
       'staleRatePct',
       '%',
       padL,
-      '#dc2626',
+      '#c42b2b',
       'rightTraumaReferralPct',
       0,
       6,
       '%'
     );
     const p2 = panel(
-      'Late Text Alert → Typical Arrival Time',
+      'Dead-zone SMS delay vs median arrival',
       data.deadZoneSweep,
       'deadZoneDelayMin',
       'm',
       padL + halfW + 46,
-      '#d97706',
+      '#0f6e66',
       'rightTraumaMedianMin',
       15,
       30,
       'm'
     );
 
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="When RightTrauma slows down charts" style="width:100%;height:auto;display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="When RightTrauma slows down charts" style="width:100%;height:auto;display:block;background:#fdfbf7;border:1px solid rgba(31,27,22,0.09);border-radius:10px;">
       ${p1}
       ${p2}
     </svg>`;

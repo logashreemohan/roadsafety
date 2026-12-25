@@ -151,39 +151,39 @@
       <div class="policy-disclaimer">${escapeHtml(packet.poCDisclaimer)}</div>
       <div class="policy-grid">
         <div class="policy-card">
-          <h3>Is This Hospital Ready? <span class="badge badge-teal">${tpl.level === 'L1' ? 'Full Trauma' : tpl.level === 'L2' ? 'District Hosp' : 'Local Clinic'}</span></h3>
+          <h3>Hospital readiness <span class="tag tag-accent">${tpl.level === 'L1' ? 'Full trauma' : tpl.level === 'L2' ? 'District hospital' : 'Local clinic'}</span></h3>
           <p class="small"><strong>${escapeHtml(tpl.label)}</strong></p>
-          <div style="margin-top:6px;">${checkPills}</div>
+          <div class="btn-row">${checkPills}</div>
         </div>
 
-        <div class="policy-card policy-pmrahat">
-          <h3>Free Cashless Treatment (PM-RAHAT)</h3>
+        <div class="policy-card">
+          <h3>Cashless treatment (PM-RAHAT)</h3>
           <p class="big-line">${escapeHtml(pm.coverageLimit)}</p>
           <p class="small">${escapeHtml(pm.stabilizationWindow)}</p>
           <p class="small muted">${escapeHtml(pm.directive)}</p>
-          <p class="mono small"><strong>Ticket:</strong> ${escapeHtml(pm.refId)} · ${escapeHtml(pm.hospitalName)}</p>
+          <p class="mono small">Ticket: ${escapeHtml(pm.refId)} · ${escapeHtml(pm.hospitalName)}</p>
         </div>
 
-        <div class="policy-card policy-rahveer">
-          <h3>Helper Thank-You &amp; Reward (Rah-Veer) <span class="badge badge-amber">₹25,000</span></h3>
-          <p class="small"><strong>No Name Needed — Safe to Help</strong> · ${escapeHtml(rv.refId)}</p>
-          <p class="mono small">Place: ${escapeHtml(rv.gps)}<br/>Hospital: ${escapeHtml(rv.dropOffHospital)}<br/>Time: ${escapeHtml(rv.timestampUtc.slice(0, 19).replace('T', ' '))} UTC</p>
+        <div class="policy-card">
+          <h3>Good Samaritan reward (Rah-Veer) <span class="tag tag-amber">₹25,000</span></h3>
+          <p class="small"><strong>Anonymous-first receipt</strong> · ${escapeHtml(rv.refId)}</p>
+          <p class="mono small">Location: ${escapeHtml(rv.gps)}<br/>Hospital: ${escapeHtml(rv.dropOffHospital)}<br/>Time: ${escapeHtml(rv.timestampUtc.slice(0, 19).replace('T', ' '))} UTC</p>
           <p class="small muted">Verified by the District Committee (Collector / SP / CDMO / RTO) under MV Act §134A.</p>
-          <p class="small"><strong>${escapeHtml(rv.helperNote)}</strong></p>
-          <div class="btn-row" style="margin-top:8px;">
-            <button type="button" class="btn btn-ghost btn-sm" id="printReceiptBtn">Print Receipt</button>
+          <p class="small">${escapeHtml(rv.helperNote)}</p>
+          <div class="btn-row mt-16">
+            <button type="button" class="btn btn-outline btn-sm" id="printReceiptBtn">Print receipt</button>
           </div>
         </div>
 
         <div class="policy-card">
-          <div class="card-head" style="margin-bottom:6px;">
-            <h3 style="margin:0;">Official Accident Report File (eDAR)</h3>
+          <div class="card-head">
+            <h3>Accident report export (eDAR)</h3>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" id="downloadEdarBtn">Download File</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="copyEdarBtn">Copy</button>
+              <button type="button" class="btn btn-primary btn-sm" id="downloadEdarBtn">Download JSON</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyEdarBtn">Copy</button>
             </div>
           </div>
-          <p class="small muted" style="margin:0 0 6px;">Pre-filled record so police and doctors do not have to re-type details.</p>
+          <p class="small muted mb-12">Pre-filled record so police and doctors do not have to re-type details.</p>
           <pre class="edar-pre mono">${escapeHtml(edarStr)}</pre>
         </div>
       </div>

@@ -3,170 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RightTrauma — The Right Door, The First Time</title>
+  <title>RightTrauma — The right hospital, the first time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Oriya:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- TOP HEADER -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">RT</div>
-      <div>
-        <h1>RightTrauma <span class="brand-sub">The Right Hospital, The First Time</span></h1>
-        <p class="brand-meta">Helps road crash victims reach a ready hospital fast — works on ordinary phones, even without internet.</p>
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M14 8v12M8 14h12" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>RightTrauma</h1>
+            <span class="brand-sub">The right hospital, the first time</span>
+          </div>
+          <p class="brand-meta">Golden-Hour dispatch and rural triage for NH-16 crash response on 2G or offline</p>
+        </div>
       </div>
-    </div>
-    <div class="topbar-actions">
-      <div class="segmented seg-light" role="group" aria-label="Language toggle">
-        <button type="button" class="seg-btn active" data-lang="en">EN</button>
-        <button type="button" class="seg-btn" data-lang="or">ଓଡ଼ିଆ</button>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Language toggle">
+          <button type="button" class="seg-btn active" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="or">ଓଡ଼ିଆ</button>
+        </div>
+        <span id="serverStatusPill" class="status-inline">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Checking</span>
+        </span>
+        <button id="resetAllBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
       </div>
-      <span id="serverStatusPill" class="pill pill-muted">Checking…</span>
-      <button id="resetAllBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- SIMPLE GLOBAL CONTROL BAR -->
-    <section class="card global-bar" aria-label="Conditions and network controls">
+    <!-- FIELD CONDITIONS BAR -->
+    <section class="conditions-bar" aria-label="Conditions and network controls">
       <div class="bar-item">
-        <span class="control-label">Weather &amp; Time</span>
+        <span class="control-label">Road conditions</span>
         <div class="toggle-row">
           <label class="chip-toggle">
             <input id="toggleRain" type="checkbox" checked />
-            <span>Rainy Roads (slower)</span>
+            <span>Rainy roads</span>
           </label>
           <label class="chip-toggle">
             <input id="toggleNight" type="checkbox" checked />
-            <span>Night Driving (slower)</span>
+            <span>Night driving</span>
           </label>
         </div>
       </div>
 
       <div class="bar-item">
-        <span class="control-label">Phone Signal</span>
+        <span class="control-label">Signal</span>
         <div class="segmented" role="group" aria-label="Signal state">
-          <button type="button" class="seg-btn active" data-signal="4G">Good (4G)</button>
-          <button type="button" class="seg-btn" data-signal="2G">Weak (2G)</button>
-          <button type="button" class="seg-btn seg-danger" data-signal="DEAD_ZONE">No Signal</button>
+          <button type="button" class="seg-btn active" data-signal="4G">4G</button>
+          <button type="button" class="seg-btn" data-signal="2G">2G</button>
+          <button type="button" class="seg-btn seg-danger" data-signal="DEAD_ZONE">No signal</button>
         </div>
       </div>
 
       <div class="bar-item">
-        <span class="control-label">Example Crash</span>
+        <span class="control-label">Scenario</span>
         <select id="scenarioSelect" class="select" aria-label="Crash scenario">
-          <option value="ramesh_direct">Highway Bike Crash (Go Straight)</option>
-          <option value="monsoon_stabilize">Far Rural Crash (Quick Stop First)</option>
-          <option value="bystander_unsure">Helper Is Not Sure (Safe Choice)</option>
+          <option value="ramesh_direct">Highway bike crash (direct)</option>
+          <option value="monsoon_stabilize">Remote rural crash (stabilize first)</option>
+          <option value="bystander_unsure">Caller unsure (safe fallback)</option>
         </select>
       </div>
 
       <div class="bar-item bar-end">
-        <button id="copyReplayBtn" class="btn btn-outline btn-sm" type="button">Share This Test</button>
+        <button id="copyReplayBtn" class="btn btn-outline btn-sm" type="button">Copy replay link</button>
       </div>
     </section>
 
     <!-- LIVE ALERT / DIVERSION BANNER -->
     <div id="alertBanner" class="banner hidden" role="status" aria-live="polite"></div>
 
-    <!-- 5-TAB GUIDED NAVIGATION -->
+    <!-- WORKSPACE TABS -->
     <nav class="tabs" aria-label="RightTrauma workspace">
-      <button type="button" class="tab-btn active" data-tab="triage" id="tabLabelTriage">1. Quick Check</button>
-      <button type="button" class="tab-btn" data-tab="dispatch" id="tabLabelMap">2. Map &amp; Texts</button>
-      <button type="button" class="tab-btn" data-tab="surge" id="tabLabelSurge">3. Big Bus Crash</button>
-      <button type="button" class="tab-btn" data-tab="coverage" id="tabLabelGap">4. Highway Safety Map</button>
-      <button type="button" class="tab-btn" data-tab="benchmarks" id="tabLabelBench">5. Test Results</button>
+      <button type="button" class="tab-btn active" data-tab="triage" id="tabLabelTriage">Quick check</button>
+      <button type="button" class="tab-btn" data-tab="dispatch" id="tabLabelMap">Map &amp; SMS</button>
+      <button type="button" class="tab-btn" data-tab="surge" id="tabLabelSurge">Mass casualty</button>
+      <button type="button" class="tab-btn" data-tab="coverage" id="tabLabelGap">Corridor coverage</button>
+      <button type="button" class="tab-btn" data-tab="benchmarks" id="tabLabelBench">Benchmarks</button>
     </nav>
 
     <!-- =========================================================
-         TAB 1: SIMPLE EN/ODIA TRIAGE (#6), EMT MODE (#7) & WATERFALL (#5)
+         TAB 1: EN/ODIA TRIAGE, EMT MODE & WATERFALL
          ========================================================= -->
     <section id="tab-triage" class="tab-panel active">
       <div class="grid-triage">
-        <!-- LEFT: Friendly 3+1 Pictogram Triage -->
+        <!-- LEFT: 4-Card Pictogram Triage -->
         <div class="stack">
-          <section class="card hero-card">
+          <section class="card">
             <div class="card-head">
               <div>
-                <h2 id="heroStepTitle">3 Simple Picture Taps — No App Needed</h2>
-                <p id="heroStepSub" class="muted small" style="margin:2px 0 0;">Tap what you see right now. If unsure, we safely assume serious care so no minute is lost.</p>
+                <h2 id="heroStepTitle">Crash assessment</h2>
+                <p id="heroStepSub" class="card-sub">Tap what you see; unsure answers default to urgent trauma care</p>
               </div>
               <div class="btn-row">
-                <button id="speakBtn" type="button" class="btn btn-outline btn-sm">Listen</button>
+                <button id="speakBtn" type="button" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></svg>
+                  <span>Listen</span>
+                </button>
                 <button id="stopSpeakBtn" type="button" class="btn btn-ghost btn-sm hidden">Stop</button>
               </div>
             </div>
 
             <!-- 10-second panic safety rule status bar -->
             <div id="panicBar" class="panic-bar">
-              <span id="panicText">10-second safety timer — if nobody taps, we choose urgent care to stay safe.</span>
+              <span id="panicText">10s safety timer — defaults to urgent care if no tap</span>
               <button id="restartPanicBtn" type="button" class="chip-btn">Restart 10s</button>
             </div>
 
-            <!-- Big Pictogram Question Cards -->
+            <!-- Pictogram Question Cards -->
             <div id="triageCards" class="triage-cards"></div>
 
-            <!-- Collapsible #7 108 EMT Clinical Mode -->
+            <!-- Collapsible 108 EMT Clinical Mode -->
             <details id="emtDrawer" class="emt-drawer">
               <summary>
-                <span id="emtToggleLabel">More Medical Details (for Ambulance Staff)</span>
-                <span class="badge badge-blue">Optional</span>
+                <span id="emtToggleLabel">Ambulance crew clinical checks</span>
+                <span class="tag tag-muted">Optional</span>
               </summary>
               <div class="emt-body">
-                <p id="emtHintText" class="muted small" style="margin:0 0 10px;">Optional extra checks for trained helpers. Sent automatically inside the short text alert.</p>
+                <p id="emtHintText" class="card-sub emt-hint">Optional trauma flags and vitals included in the outbound SMS</p>
                 <div class="emt-checks">
                   <label class="emt-check"><input id="emtUnhelmeted" type="checkbox" /> <span id="lblEmtUnhelmeted">Bike crash without helmet</span></label>
-                  <label class="emt-check"><input id="emtPediatric" type="checkbox" /> <span id="lblEmtPediatric">Child (under 12 years)</span></label>
+                  <label class="emt-check"><input id="emtPediatric" type="checkbox" /> <span id="lblEmtPediatric">Child under 12 years</span></label>
                   <label class="emt-check"><input id="emtPregnant" type="checkbox" /> <span id="lblEmtPregnant">Pregnant woman</span></label>
                   <label class="emt-check"><input id="emtSpine" type="checkbox" /> <span id="lblEmtSpine">Possible neck or back injury</span></label>
                 </div>
                 <div class="vitals-box">
                   <div class="vitals-head">
-                    <strong id="lblEmtVitals">Hidden Bleeding Check (Heart Rate ÷ Blood Pressure)</strong>
-                    <span id="shockIndexBadge" class="badge badge-muted">Check: —</span>
+                    <span class="vitals-title" id="lblEmtVitals">Shock Index (HR ÷ SBP)</span>
+                    <span id="shockIndexBadge" class="tag tag-muted">Check: —</span>
                   </div>
                   <div class="vitals-row">
-                    <label>Heart Rate (beats/min)
-                      <input id="emtHr" class="input mono" type="number" min="20" max="240" placeholder="e.g. 120" />
+                    <label>Heart rate (bpm)
+                      <input id="emtHr" class="input mono" type="number" min="20" max="240" placeholder="120" />
                     </label>
-                    <label>Blood Pressure (top number)
-                      <input id="emtSbp" class="input mono" type="number" min="40" max="260" placeholder="e.g. 100" />
+                    <label>Systolic BP (mmHg)
+                      <input id="emtSbp" class="input mono" type="number" min="40" max="260" placeholder="100" />
                     </label>
-                    <button id="demoShockBtn" type="button" class="btn btn-outline btn-sm">Try Warning Example</button>
+                    <button id="demoShockBtn" type="button" class="btn btn-outline btn-sm">Sample warning</button>
                   </div>
-                  <p id="shockIndexNote" class="small muted" style="margin:6px 0 0;">Type both numbers. If Heart Rate is near or higher than Blood Pressure, we upgrade the hospital for safety.</p>
+                  <p id="shockIndexNote" class="card-sub vitals-note">Ratio above 0.90 upgrades to Level 1 trauma care</p>
                 </div>
               </div>
             </details>
           </section>
         </div>
 
-        <!-- RIGHT: Clear Result Card + Live 60-Min Waterfall Bar (#5) -->
+        <!-- RIGHT: Recommended Hospital + Golden-Hour Waterfall -->
         <div class="stack">
-          <section class="card result-hero">
+          <section class="card">
             <div class="card-head">
-              <h2>Best Hospital Right Now</h2>
-              <span id="heroLevelBadge" class="badge badge-red">Urgent</span>
+              <h2>Recommended hospital</h2>
+              <span id="heroLevelBadge" class="tag tag-red">Urgent</span>
             </div>
             <div id="heroResultBody" class="hero-result-body"></div>
             <div class="hero-cta-row">
-              <button id="heroDispatchBtn" type="button" class="btn btn-primary btn-lg">Send Alert to Hospital</button>
-              <button id="heroPolicyBtn" type="button" class="btn btn-amber btn-lg">Free Treatment &amp; Helper Receipt</button>
+              <button id="heroDispatchBtn" type="button" class="btn btn-primary btn-lg">Send alert to hospital</button>
+              <button id="heroPolicyBtn" type="button" class="btn btn-secondary btn-lg">Treatment &amp; helper receipt</button>
             </div>
             <div class="mini-sms-preview">
-              <span class="small muted">Short text alert:</span>
+              <span class="meta-label">SMS payload</span>
               <code id="heroSmsPreview" class="mono small">—</code>
-              <span id="heroSmsLen" class="badge badge-green">0/160</span>
+              <span id="heroSmsLen" class="mono meta-count">0/160</span>
             </div>
           </section>
 
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 id="wfTitle">Does Going to the Right Hospital Save Time?</h2>
-                <p id="wfSub" class="muted small" style="margin:2px 0 0;">Same crash, two choices. Turn Rain or Night on and off to see the time change.</p>
+                <h2 id="wfTitle">Golden-hour time comparison</h2>
+                <p id="wfSub" class="card-sub">Same crash, two paths — toggle rain or night above to inspect sensitivity</p>
               </div>
-              <span id="wfEnvBadge" class="badge badge-navy">—</span>
+              <span id="wfEnvBadge" class="tag tag-muted">—</span>
             </div>
             <div id="waterfallContainer"></div>
           </section>
@@ -175,41 +193,44 @@
     </section>
 
     <!-- =========================================================
-         TAB 2: LOGA LIVE MAP, TWO-WAY SMS, ACK & FRESHNESS (#1, #2)
+         TAB 2: NH-16 MAP, TWO-WAY SMS, ACK & FRESHNESS
          ========================================================= -->
     <section id="tab-dispatch" class="tab-panel">
-      <div class="grid-2">
+      <div class="grid-dispatch">
         <div class="stack">
           <section class="card">
             <div class="card-head">
-              <h2>NH-16 Highway Map <span class="badge badge-teal">Works Offline</span></h2>
-              <span id="speedSummary" class="muted small">Driving speed: slower</span>
+              <div>
+                <h2>NH-16 dispatch corridor</h2>
+                <p id="speedSummary" class="card-sub">Road speed: slower</p>
+              </div>
+              <span class="tag tag-muted">Offline vector map</span>
             </div>
             <div class="map-wrap">
               <svg id="corridorSvg" viewBox="0 0 640 270" role="img" aria-label="NH-16 highway map"></svg>
             </div>
             <div class="map-legend">
               <span><i class="dot dot-crash"></i> Crash</span>
-              <span><i class="dot dot-fresh"></i> Recently updated</span>
-              <span><i class="dot dot-aging"></i> A few hours old</span>
-              <span><i class="dot dot-stale"></i> Out of date</span>
-              <span><i class="line-swatch"></i> Main Route</span>
-              <span><i class="line-swatch line-dashed"></i> Backup / First Stop</span>
+              <span><i class="dot dot-fresh"></i> Fresh (&lt;2h)</span>
+              <span><i class="dot dot-aging"></i> Aging (2–6h)</span>
+              <span><i class="dot dot-stale"></i> Stale (&gt;6h)</span>
+              <span><i class="line-swatch"></i> Primary route</span>
+              <span><i class="line-swatch line-dashed"></i> Backup or stopover</span>
             </div>
           </section>
 
           <section class="card">
             <div class="card-head">
-              <h2>Why We Chose This Hospital</h2>
+              <h2>Routing rationale</h2>
               <div class="btn-row">
-                <span id="dispatchModeBadge" class="badge badge-navy">—</span>
-                <button id="openPolicyFromMapBtn" type="button" class="btn btn-outline btn-sm">Receipt &amp; Card</button>
+                <span id="dispatchModeBadge" class="tag tag-muted">—</span>
+                <button id="openPolicyFromMapBtn" type="button" class="btn btn-outline btn-sm">Receipt &amp; card</button>
               </div>
             </div>
             <div id="dispatchSummary" class="dispatch-summary"></div>
             <div id="warningList" class="warning-list"></div>
             <p class="formula-line">
-              How we rank: <strong>Drive time + Waiting room time + Extra penalty for old info + Backup risk</strong>
+              Score = Drive time + ER wait + Staleness penalty + Diversion risk
             </p>
           </section>
         </div>
@@ -217,26 +238,26 @@
         <div class="stack">
           <section class="card">
             <div class="card-head">
-              <h2>Text Alert &amp; Hospital Reply Check</h2>
-              <div class="btn-row" style="align-items:center;">
+              <h2>Two-way SMS handshake</h2>
+              <div class="btn-row">
                 <div class="segmented" role="group" aria-label="Reply wait time">
-                  <button type="button" class="seg-btn active" data-ackmode="demo">5 sec (demo)</button>
-                  <button type="button" class="seg-btn" data-ackmode="real">90 sec (real)</button>
+                  <button type="button" class="seg-btn active" data-ackmode="demo">5s demo</button>
+                  <button type="button" class="seg-btn" data-ackmode="real">90s field</button>
                 </div>
-                <span id="ackStateBadge" class="badge badge-muted">READY</span>
+                <span id="ackStateBadge" class="tag tag-muted">Ready</span>
               </div>
             </div>
             <div class="sms-box">
               <div class="sms-box-head">
-                <span>Short Text Sent to Hospital</span>
-                <span id="smsCharCount" class="mono small">0 / 160 chars</span>
+                <span>Outbound SMS</span>
+                <span id="smsCharCount" class="mono meta-count">0 / 160 chars</span>
               </div>
               <pre id="outboundSmsText" class="mono sms-text">—</pre>
               <div class="sms-meta-row">
-                <span id="ackTimerText" class="small muted">Press “Send Alert” to check if the hospital replies.</span>
+                <span id="ackTimerText" class="card-sub">Send alert to start reply timer</span>
                 <div class="btn-row">
-                  <button id="dispatchBtn" class="btn btn-primary btn-sm" type="button">Send Alert</button>
-                  <button id="simulateAckBtn" class="btn btn-success btn-sm" type="button" disabled>Hospital Replies “Ready”</button>
+                  <button id="dispatchBtn" class="btn btn-primary btn-sm" type="button">Send alert</button>
+                  <button id="simulateAckBtn" class="btn btn-secondary btn-sm" type="button" disabled>Simulate ACK</button>
                   <button id="cancelTimerBtn" class="btn btn-ghost btn-sm" type="button" disabled>Cancel</button>
                 </div>
               </div>
@@ -244,8 +265,8 @@
 
             <div class="queue-box">
               <div class="sms-box-head">
-                <span>Waiting Texts (saved on phone until signal returns)</span>
-                <span id="outboxCountBadge" class="badge badge-muted">0 waiting</span>
+                <span>Dead-zone outbox queue</span>
+                <span id="outboxCountBadge" class="mono meta-count">0 waiting</span>
               </div>
               <div id="outboxList" class="queue-list"></div>
             </div>
@@ -253,28 +274,28 @@
 
           <section class="card">
             <div class="card-head">
-              <h2>Test a Hospital Status Update</h2>
-              <span class="badge badge-teal">Reroutes Instantly</span>
+              <h2>Hospital heartbeat update</h2>
+              <span class="tag tag-muted">Auto-diverts</span>
             </div>
-            <p class="small muted" style="margin:0 0 8px;">When a nurse sends a short text (for example, if a CT scan breaks down), the ambulance automatically switches to the next ready hospital.</p>
+            <p class="card-sub mb-12">When a nurse texts a status change such as a downed CT scanner, dispatch reroutes to the next ready hospital.</p>
             <form id="inboundSmsForm" class="sms-form">
               <input id="inboundSmsInput" class="input mono" type="text" value="HB|AIIMS|CT0|ICU1|W40" aria-label="Hospital text message" />
-              <button class="btn btn-primary" type="submit">Send Update</button>
+              <button class="btn btn-primary" type="submit">Apply update</button>
             </form>
             <div class="preset-row">
-              <span class="small muted">Try one:</span>
-              <button type="button" class="chip-btn" data-sms="HB|AIIMS|CT0|ICU1|W40">AIIMS CT Broken</button>
-              <button type="button" class="chip-btn" data-sms="HB|AIIMS|CT1|NS1|BLD2|ICU4|W14">AIIMS Fixed</button>
-              <button type="button" class="chip-btn" data-sms="HB|KHORDHA|CT1|NS0|BLD2|ICU3|W10">Khordha Updated</button>
-              <button type="button" class="chip-btn" data-sms="HB|SCB|CT0|W55">SCB CT Broken</button>
+              <span class="meta-label">Presets</span>
+              <button type="button" class="chip-btn" data-sms="HB|AIIMS|CT0|ICU1|W40">AIIMS CT down</button>
+              <button type="button" class="chip-btn" data-sms="HB|AIIMS|CT1|NS1|BLD2|ICU4|W14">AIIMS restored</button>
+              <button type="button" class="chip-btn" data-sms="HB|KHORDHA|CT1|NS0|BLD2|ICU3|W10">Khordha fresh</button>
+              <button type="button" class="chip-btn" data-sms="HB|SCB|CT0|W55">SCB CT down</button>
             </div>
             <div id="parserFeedback" class="parser-feedback hidden" role="status"></div>
           </section>
 
           <section class="card">
             <div class="card-head">
-              <h2>Recent Text Messages</h2>
-              <span id="smsLogCount" class="small muted">0 messages</span>
+              <h2>Message log</h2>
+              <span id="smsLogCount" class="mono meta-count">0 messages</span>
             </div>
             <div id="smsLogList" class="log-list"></div>
           </section>
@@ -283,22 +304,22 @@
 
       <section class="card mt-16">
         <div class="card-head">
-          <h2>All Hospitals — How Recent Is Their Info?</h2>
-          <span class="small muted">Updated recently (+0 min) · A few hours old (+6 min) · Out of date (+15 min)</span>
+          <h2>Hospital readiness &amp; freshness</h2>
+          <span class="meta-count mono">Fresh +0m · Aging +6m · Stale +15m</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Hospital</th>
-                <th>What It Has</th>
-                <th>Last Updated</th>
-                <th>Drive Time</th>
-                <th>Wait Time</th>
-                <th>Old Info Penalty</th>
-                <th>Backup Risk</th>
-                <th>Total Score</th>
-                <th>Picked?</th>
+                <th>Capabilities</th>
+                <th>Last update</th>
+                <th>Drive</th>
+                <th>ER wait</th>
+                <th>Stale penalty</th>
+                <th>Divert risk</th>
+                <th>Score</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="hospitalTableBody"></tbody>
@@ -308,55 +329,55 @@
     </section>
 
     <!-- =========================================================
-         TAB 3: MASS-CASUALTY SURGE MODE (#4)
+         TAB 3: MASS-CASUALTY SURGE MODE
          ========================================================= -->
     <section id="tab-surge" class="tab-panel">
       <section class="card">
         <div class="card-head">
           <div>
-            <h2>Big Bus Crash — Sharing Patients Across Hospitals</h2>
-            <p class="muted small" style="margin:2px 0 0;">Sending everyone to one hospital creates a huge line. RightTrauma spreads patients so more people get care within 60 minutes.</p>
+            <h2>Mass-casualty load balancing</h2>
+            <p class="card-sub">Distributes patients across capable hospitals instead of overloading the nearest door</p>
           </div>
-          <button id="surgePresetBtn" class="btn btn-ghost btn-sm" type="button">Reset to 10 People</button>
+          <button id="surgePresetBtn" class="btn btn-ghost btn-sm" type="button">Reset to 10 patients</button>
         </div>
 
         <div class="surge-controls">
           <label class="slider-card">
-            <span><strong>Very Serious</strong> <span id="surgeL1Val" class="mono">2</span></span>
+            <span class="slider-head"><span>Very urgent (L1)</span> <span id="surgeL1Val" class="mono">2</span></span>
             <input id="surgeL1" type="range" min="0" max="10" value="2" />
-            <small class="muted">Adds ~10 min wait each</small>
+            <small class="meta-count">Adds ~10m wait each</small>
           </label>
           <label class="slider-card">
-            <span><strong>Serious</strong> <span id="surgeL2Val" class="mono">4</span></span>
+            <span class="slider-head"><span>Serious (L2)</span> <span id="surgeL2Val" class="mono">4</span></span>
             <input id="surgeL2" type="range" min="0" max="12" value="4" />
-            <small class="muted">Adds ~6 min wait each</small>
+            <small class="meta-count">Adds ~6m wait each</small>
           </label>
           <label class="slider-card">
-            <span><strong>Minor Injury</strong> <span id="surgeL3Val" class="mono">4</span></span>
+            <span class="slider-head"><span>Minor (L3)</span> <span id="surgeL3Val" class="mono">4</span></span>
             <input id="surgeL3" type="range" min="0" max="12" value="4" />
-            <small class="muted">Adds ~3 min wait each</small>
+            <small class="meta-count">Adds ~3m wait each</small>
           </label>
           <div class="edge-toggles">
-            <span class="control-label">What-If Problem Tests</span>
-            <label class="chip-toggle"><input id="surgeAllCtZero" type="checkbox" /> <span>All CT Scanners Broken</span></label>
-            <label class="chip-toggle"><input id="surgeAllStale" type="checkbox" /> <span>All Hospital Info Old</span></label>
+            <span class="control-label">Failure tests</span>
+            <label class="chip-toggle"><input id="surgeAllCtZero" type="checkbox" /> <span>All CT offline</span></label>
+            <label class="chip-toggle"><input id="surgeAllStale" type="checkbox" /> <span>All hospital data stale</span></label>
           </div>
         </div>
 
         <div id="surgeEdgeBanner" class="banner banner-warn hidden"></div>
         <div id="surgeCompareGrid" class="compare-grid"></div>
 
-        <div class="grid-2 mt-16">
+        <div class="grid-surge-lower mt-16">
           <div>
-            <h3 class="subhead">How Many Patients Each Hospital Gets</h3>
+            <h3 class="subhead">Hospital load distribution</h3>
             <div id="surgeLoadBars" class="load-bars"></div>
           </div>
           <div>
-            <h3 class="subhead">Where Each Person Goes (Most Urgent First)</h3>
+            <h3 class="subhead">Patient assignments</h3>
             <div class="table-wrap max-h-320">
               <table class="data-table data-table-compact">
                 <thead>
-                  <tr><th>Person</th><th>Urgency</th><th>All to 1 Hospital</th><th>RightTrauma</th></tr>
+                  <tr><th>Patient</th><th>Urgency</th><th>Single hospital</th><th>RightTrauma</th></tr>
                 </thead>
                 <tbody id="surgeVictimBody"></tbody>
               </table>
@@ -373,12 +394,12 @@
       <section class="card">
         <div class="card-head">
           <div>
-            <h2>NH-16 Highway Safety Map</h2>
-            <p class="muted small" style="margin:2px 0 0;">Shows which stretches of highway can reach help inside 60 minutes — and where extra ambulances are needed.</p>
+            <h2>NH-16 Golden-Hour coverage</h2>
+            <p class="card-sub">Segments reaching definitive care within 60 minutes under current weather conditions</p>
           </div>
           <div class="toggle-row">
-            <label class="chip-toggle"><input id="gapAlsToggle" type="checkbox" /> <span>Try adding 1 ambulance west</span></label>
-            <label class="chip-toggle"><input id="gapChcToggle" type="checkbox" /> <span>Try adding CT &amp; blood at Tangi</span></label>
+            <label class="chip-toggle"><input id="gapAlsToggle" type="checkbox" /> <span>Add 1 ambulance west</span></label>
+            <label class="chip-toggle"><input id="gapChcToggle" type="checkbox" /> <span>Add CT &amp; blood at Tangi</span></label>
           </div>
         </div>
 
@@ -389,49 +410,52 @@
     </section>
 
     <!-- =========================================================
-         TAB 5: TEST RESULTS & HONEST LIMITS
+         TAB 5: BENCHMARKS & HONEST LIMITS
          ========================================================= -->
     <section id="tab-benchmarks" class="tab-panel">
       <section class="card">
         <div class="card-head">
           <div>
-            <h2>1,000 Practice Crash Tests &amp; Honest Limits</h2>
-            <p id="benchMeta" class="muted small" style="margin:2px 0 0;">Repeatable test run across 1,000 simulated crashes on NH-16.</p>
+            <h2>Simulated crash benchmarks</h2>
+            <p id="benchMeta" class="card-sub">Repeatable test run across 1,000 simulated crashes on NH-16</p>
           </div>
-          <a href="data/benchmark_runs.csv" class="btn btn-outline btn-sm" download>Download Table</a>
+          <a href="data/benchmark_runs.csv" class="btn btn-outline btn-sm" download>Download CSV</a>
         </div>
         <div id="benchTableWrap" class="table-wrap"></div>
 
-        <div class="mt-16">
-          <h3 class="subhead">When Does RightTrauma Slow Down? (Honest Limits)</h3>
+        <div class="mt-24">
+          <h3 class="subhead">Sensitivity to stale data and dead zones</h3>
           <div id="failureChartWrap"></div>
         </div>
 
-        <div class="grid-2 mt-16">
+        <div class="grid-2 mt-24">
           <div class="subcard">
-            <h3 class="subhead">Share This Exact Test</h3>
-            <p class="muted small" style="margin:0 0 8px;">Send this link so anyone opens the exact same weather, phone signal, language, and crash example.</p>
+            <h3 class="subhead">Replay scenario URL</h3>
+            <p class="card-sub mb-12">Share this link to reproduce the current weather, signal, language, and scenario.</p>
             <div class="sms-form">
-              <input id="seedInput" class="input mono" type="text" value="20261226" style="max-width:130px;" aria-label="Test number" />
+              <input id="seedInput" class="input mono seed-input" type="text" value="20261226" aria-label="Test seed" />
               <input id="replayUrlPreview" class="input mono small" type="text" readonly aria-label="Share link" />
               <button id="copyReplayBtn2" type="button" class="btn btn-primary btn-sm">Copy</button>
             </div>
           </div>
           <div class="subcard">
-            <h3 class="subhead">What We Assumed (Demo Notes)</h3>
-            <ul id="assumptionsList" class="small muted" style="margin:0;padding-left:18px;"></ul>
+            <h3 class="subhead">Model assumptions</h3>
+            <ul id="assumptionsList" class="assumptions-list"></ul>
           </div>
         </div>
       </section>
     </section>
   </main>
 
-  <!-- 1-TAP POLICY PACKET MODAL -->
+  <!-- POLICY PACKET MODAL -->
   <div id="policyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2 id="policyModalTitle">Free Treatment Card &amp; Helper Receipt</h2>
-        <button id="closePolicyBtn" type="button" class="btn btn-ghost btn-sm">Close ✕</button>
+        <h2 id="policyModalTitle">Cashless treatment &amp; helper receipt</h2>
+        <button id="closePolicyBtn" type="button" class="btn btn-ghost btn-sm" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          <span>Close</span>
+        </button>
       </div>
       <div id="policyModalBody"></div>
     </div>
@@ -439,12 +463,12 @@
 
   <footer class="footer">
     <p>
-      <strong>Demo Notice:</strong> Hospital numbers, wait times, and sample government forms are estimates for demonstration only — no real government systems or live phone networks are connected.
+      Proof-of-concept simulation. Hospital availability, wait times, and scheme exports are modelled estimates for demonstration only.
       <span id="contractVersion" class="hidden">1.0.0</span>
     </p>
   </footer>
 
-  <!-- Modular Zero-Build Scripts (Loga + Naresh + Lokesh) -->
+  <!-- Modular Zero-Build Scripts -->
   <script src="contract.js"></script>
   <script src="engine.js"></script>
   <script src="sms.js"></script>

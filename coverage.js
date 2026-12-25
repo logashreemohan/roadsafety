@@ -177,12 +177,12 @@
 
   function renderGapSvg(analysis) {
     const W = 720;
-    const H = 190;
-    const padX = 42;
-    const barY = 74;
-    const barH = 38;
+    const H = 188;
+    const padX = 32;
+    const barY = 72;
+    const barH = 36;
     const segW = (W - padX * 2) / analysis.segments.length;
-    const colorMap = { GREEN: '#16a34a', AMBER: '#f59e0b', RED: '#dc2626' };
+    const colorMap = { GREEN: '#16803d', AMBER: '#d97706', RED: '#c42b2b' };
 
     const rects = analysis.segments
       .map((s, i) => {
@@ -203,16 +203,16 @@
       .map((m) => {
         const x = padX + (m.idx / Math.max(1, analysis.segments.length - 1)) * (W - padX * 2);
         const anchor = m.idx === 0 ? 'start' : m.idx === 34 ? 'end' : 'middle';
-        return `<line x1="${x}" y1="${barY - 8}" x2="${x}" y2="${barY + barH + 10}" stroke="#94a3b8" stroke-width="1.5"/>
-          <text x="${x}" y="${barY + barH + 26}" text-anchor="${anchor}" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">${m.label}</text>`;
+        return `<line x1="${x}" y1="${barY - 6}" x2="${x}" y2="${barY + barH + 8}" stroke="rgba(31,27,22,0.28)" stroke-width="1"/>
+          <text x="${x}" y="${barY + barH + 24}" text-anchor="${anchor}" fill="#5e554a" font-size="11" font-family="Instrument Sans,system-ui,sans-serif">${m.label}</text>`;
       })
       .join('');
 
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="NH-16 Highway Safety Map" style="width:100%;height:auto;display:block;border-radius:8px;background:linear-gradient(180deg,#0b162c,#112640);">
-      <text x="${padX}" y="30" fill="#f8fafc" font-size="13" font-weight="700" font-family="system-ui,sans-serif">NH-16 Highway Reach (${analysis.totalKm} km checked · ${analysis.sampleCount} road spots)</text>
-      <text x="${padX}" y="49" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">Green: Fast (&lt;=40 min)  |  Yellow: Quick Stop First (&lt;=60 min)  |  Red: Too Slow (&gt;60 min)</text>
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="NH-16 Highway Safety Map" style="width:100%;height:auto;display:block;border-radius:10px;background:#f2ede3;border:1px solid rgba(31,27,22,0.09);">
+      <text x="${padX}" y="30" fill="#1f1b16" font-size="13" font-weight="500" font-family="Instrument Sans,system-ui,sans-serif">NH-16 corridor reach (${analysis.totalKm} km across ${analysis.sampleCount} sampled points)</text>
+      <text x="${padX}" y="48" fill="#7b7266" font-size="11" font-family="Instrument Sans,system-ui,sans-serif">Green: direct within 40m · Amber: stabilize first within 60m · Red: over 60m</text>
       ${rects}
-      <rect x="${padX}" y="${barY}" width="${W - padX * 2}" height="${barH}" fill="none" stroke="#f8fafc" stroke-width="1.2" rx="4"/>
+      <rect x="${padX}" y="${barY}" width="${W - padX * 2}" height="${barH}" fill="none" stroke="rgba(31,27,22,0.18)" stroke-width="1" rx="4"/>
       ${milestones}
     </svg>`;
   }
