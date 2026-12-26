@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RightTrauma — 12-Slide Pitch Deck (Road Safety Hackathon 2027)</title>
+  <style>
+    :root {
+      --navy: #0b162c;
+      --navy-2: #112442;
+      --navy-3: #1e3a5f;
+      --teal: #0f766e;
+      --teal-lt: #2dd4bf;
+      --teal-bg: #e6fffa;
+      --amber: #f59e0b;
+      --amber-dk: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --slate: #475569;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #cbd5e1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Oriya", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: #060d1c;
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Presentation Stage */
+    .stage {
+      width: min(96vw, 1280px);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 38px 50px 44px;
+      background: var(--white);
+      color: var(--navy);
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    /* Dark hero slides (Slide 1 & 10 accent) */
+    .slide-dark {
+      background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.22), transparent 45%),
+                  linear-gradient(125deg, #071022 0%, #0d2240 55%, #0c4d4d 100%);
+      color: #f8fafc;
+    }
+
+    /* Top accent bar on light slides */
+    .slide:not(.slide-dark)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 60%, var(--amber) 100%);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .slide-dark .eyebrow { color: var(--amber); }
+
+    h1.hero-title {
+      font-size: 56px;
+      line-height: 1.05;
+      margin: 10px 0 12px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    h2.slide-title {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--slate);
+      margin: 0 0 18px;
+      max-width: 960px;
+    }
+    .slide-dark .lead { color: #cbd5e1; font-size: 21px; }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* Slide footer */
+    .s-foot {
+      position: absolute;
+      bottom: 14px;
+      left: 50px;
+      right: 50px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 7px;
+    }
+    .slide-dark .s-foot {
+      color: #94a3b8;
+      border-top-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card-teal { background: #f0fdfa; border: 1.5px solid #5eead4; }
+    .card-red { background: #fef2f2; border: 1.5px solid #fca5a5; }
+    .card-amber { background: #fffbeb; border: 1.5px solid #fcd34d; }
+    .card-navy { background: var(--navy); color: #f8fafc; border: 0; }
+
+    .stat-big {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 13px; color: var(--slate); font-weight: 600; margin-top: 4px; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .pill-amber { background: var(--amber); color: var(--navy); }
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-navy { background: rgba(255,255,255,0.14); color: #f8fafc; border: 1px solid rgba(255,255,255,0.25); }
+
+    h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    p { margin: 0; font-size: 14px; line-height: 1.45; }
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+    li + li { margin-top: 4px; }
+    .mono { font-family: var(--mono); }
+    .small { font-size: 12px; }
+    .muted { color: var(--muted); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    th {
+      background: var(--navy);
+      color: #f8fafc;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tr.hl td { background: #f0fdfa; font-weight: 700; }
+    .yes { color: var(--green); font-weight: 900; }
+    .no { color: var(--red); font-weight: 900; }
+    .mid { color: var(--amber-dk); font-weight: 800; }
+
+    /* Quote ribbon */
+    .ribbon {
+      background: var(--navy);
+      color: #f8fafc;
+      border-left: 6px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .ribbon span { color: var(--teal-lt); }
+
+    /* Controls bar below stage */
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: var(--teal); border-color: var(--teal-lt); }
+    .ctrl-btn.accent { background: var(--amber); color: var(--navy); border-color: var(--amber); }
+
+    /* Notes Drawer */
+    .notes-panel {
+      position: fixed;
+      bottom: 58px;
+      right: 20px;
+      width: 380px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.96);
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 20;
+    }
+    .notes-panel.open { display: block; }
+    .notes-panel strong { color: var(--amber); }
+
+    /* Overview Grid */
+    .overview {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 28, 0.96);
+      padding: 28px;
+      overflow-y: auto;
+      display: none;
+      z-index: 30;
+    }
+    .overview.open { display: block; }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 1200px;
+      margin: 16px auto 0;
+    }
+    .ov-item {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .ov-item.current { border-color: var(--amber); }
+    .ov-item:hover { border-color: var(--teal-lt); }
+    .ov-num { font-size: 11px; color: var(--teal-lt); font-weight: 800; }
+    .ov-title { font-size: 14px; font-weight: 800; margin-top: 4px; }
+
+    /* Print to PDF: 1 landscape 16:9 slide per page */
+    @media print {
+      @page { size: 13.333in 7.5in landscape; margin: 0; }
+      body { background: #fff; display: block; overflow: visible; }
+      .controls, .notes-panel, .overview { display: none !important; }
+      .stage { width: 100%; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide slide-dark active" data-title="Cover & Hook" data-notes="Open strongly in 10 seconds: RightTrauma stops wrong-door delays so crash victims reach a ready trauma hospital the first time, even on 2G or zero-signal rural highways.">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="pill pill-amber">ROAD SAFETY HACKATHON 2027 · THEME 3</span>
+        <span class="pill pill-navy">PanIIT Odisha Summit &amp; CoERS, IIT Madras</span>
+      </div>
+      <div class="body" style="justify-content:center;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:#f59e0b;color:#0b162c;font-weight:900;font-size:22px;display:grid;place-items:center;">RT</div>
+          <span style="font-size:22px;font-weight:800;color:#99f6e4;letter-spacing:0.04em;">RIGHTTRAUMA</span>
+        </div>
+        <h1 class="hero-title">The Right Hospital,<br /><span style="color:#2dd4bf;">The First Time.</span></h1>
+        <p class="lead">Software-only Golden-Hour dispatch &amp; rural triage — even on 2G / zero-signal highways.<br/>Built for ordinary phones and existing 108 ambulances along NH-16, Odisha.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <span class="pill pill-navy">₹0 Vehicle Hardware</span>
+          <span class="pill pill-navy">Zero App Download</span>
+          <span class="pill pill-navy">EN / ଓଡ଼ିଆ Pictograms</span>
+          <span class="pill pill-navy">Two-Way 2G SMS</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cbd5e1;">
+        <span>Team: <strong style="color:#fff;">Loga · Naresh · Lokesh · Jana</strong></span>
+        <span>NH-16 Khordha–Bhubaneswar–Cuttack PoC</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: INDIA & ODISHA REALITY ==================== -->
+    <section class="slide" data-title="India & Odisha Reality" data-notes="Anchor judges with verified Odisha 2024 numbers (~49.6 deaths per 100 crashes) and India's worsening fatality severity (21.6 in 2005 to 36.3 in 2024).">
+      <div class="eyebrow">02 · The Problem Reality</div>
+      <h2 class="slide-title">Almost Half of Road Crashes in Odisha Turn Fatal</h2>
+      <p class="lead">India's crashes are becoming deadlier—and rural highways pay the heaviest price inside the first 60 minutes.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card card-red">
+              <div class="stat-big" style="color:#b91c1c;">~49.6%</div>
+              <div class="stat-label">Odisha Fatality Severity (2024) — <strong>6,142 deaths in 12,375 crashes</strong></div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="card">
+                <div style="font-size:30px;font-weight:900;color:#0f172a;">60 min</div>
+                <div class="stat-label">The Golden Hour — fast, proper trauma care saves lives</div>
+              </div>
+              <div class="card">
+                <div style="font-size:30px;font-weight:900;color:#0f766e;">₹0</div>
+                <div class="stat-label">New helmet/sensor hardware required by RightTrauma</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+            <h3 style="margin-bottom:10px;">India Fatality Severity (Deaths per 100 Accidents)</h3>
+            <svg viewBox="0 0 420 210" style="width:100%;height:auto;">
+              <line x1="40" y1="168" x2="395" y2="168" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="85" y="102" width="84" height="66" rx="6" fill="#64748b"/>
+              <text x="127" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#334155">21.6</text>
+              <text x="127" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">2005</text>
+
+              <rect x="200" y="57" width="84" height="111" rx="6" fill="#d97706"/>
+              <text x="242" y="47" text-anchor="middle" font-size="20" font-weight="900" fill="#b45309">36.3</text>
+              <text x="242" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">2024 India</text>
+
+              <rect x="308" y="16" width="84" height="152" rx="6" fill="#dc2626"/>
+              <text x="350" y="13" text-anchor="middle" font-size="18" font-weight="900" fill="#b91c1c">49.6</text>
+              <text x="350" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">2024 Odisha</text>
+            </svg>
+            <p class="small muted" style="margin-top:6px;">Higher = more deaths per 100 crashes. Source figures per project brief; cite official MoRTH/Odisha reports in final appendix.</p>
+          </div>
+        </div>
+        <div class="ribbon">“Other apps send a crash victim to the <span>nearest</span> hospital. RightTrauma sends them to the <span>right</span> hospital—before a single minute is wasted.”</div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 2 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 3: SECONDARY TRANSFER LOOP ==================== -->
+    <section class="slide" data-title="The Hidden Killer" data-notes="Explain Ramesh's story clearly: wrong-door takes 75 min (12m + 22m + 41m). RightTrauma takes 36 min (28m + 8m) — that is 39 minutes saved and 24 minutes left inside the Golden Hour.">
+      <div class="eyebrow">03 · The Hidden Killer</div>
+      <h2 class="slide-title">Wrong-Door Referrals Break the 60-Minute Golden Hour</h2>
+      <p class="lead">Illustrative scenario: 9:10 PM monsoon night on NH-16 in Odisha. Same crash, two doors.</p>
+      <div class="body">
+        <div class="card" style="padding:20px 24px;">
+          <svg viewBox="0 0 920 220" style="width:100%;height:auto;">
+            <!-- Golden Hour vertical line at 60m (scale: 1m = 9px, x0 = 190) -->
+            <line x1="730" y1="16" x2="730" y2="195" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 6"/>
+            <text x="730" y="13" text-anchor="middle" font-size="13" font-weight="900" fill="#b91c1c">60-MIN GOLDEN HOUR LIMIT</text>
+
+            <!-- Row 1: Without RightTrauma = 75m -->
+            <text x="10" y="70" font-size="15" font-weight="800" fill="#991b1b">Without RightTrauma</text>
+            <text x="10" y="90" font-size="12" fill="#64748b">Nearest small clinic first</text>
+            <rect x="190" y="48" width="108" height="46" rx="5" fill="#3b82f6"/>
+            <text x="244" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12m Clinic</text>
+            <rect x="300" y="48" width="198" height="46" rx="5" fill="#d97706"/>
+            <text x="399" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">22m Paperwork / No CT</text>
+            <rect x="500" y="48" width="369" height="46" rx="5" fill="#dc2626"/>
+            <text x="684" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">41m 2nd Transfer + Re-check</text>
+            <text x="877" y="76" font-size="15" font-weight="900" fill="#b91c1c">75m ✕</text>
+
+            <!-- Row 2: With RightTrauma = 36m -->
+            <text x="10" y="152" font-size="15" font-weight="800" fill="#0f766e">With RightTrauma</text>
+            <text x="10" y="172" font-size="12" fill="#64748b">Pre-alerted ready hospital</text>
+            <rect x="190" y="130" width="252" height="46" rx="5" fill="#0284c7"/>
+            <text x="316" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">28m Straight to Ready Bay</text>
+            <rect x="444" y="130" width="72" height="46" rx="5" fill="#0f766e"/>
+            <text x="480" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">8m ER</text>
+            <text x="530" y="158" font-size="15" font-weight="900" fill="#15803d">36m ✓  (39m saved · 24m left)</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card card-red"><h3>12m — False Relief</h3><p>Auto driver rushes to the closest hospital sign on the map during heavy rain.</p></div>
+          <div class="card card-amber"><h3>22m — Heartbreaking News</h3><p>No CT scanner, no neurosurgeon, no blood bank. A second ambulance must be called.</p></div>
+          <div class="card card-teal"><h3>39m Faster First Door</h3><p>Checking live readiness + alerting the ER ahead puts Ramesh inside care with <strong>24m to spare</strong>.</p></div>
+        </div>
+        <p class="small muted">Note: Illustrative story minutes; live app computes dynamic ETAs from GPS, speed multipliers, and modeled intake/transfer assumptions.</p>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 3 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 4: 3-STEP ZERO-APP SOLUTION ==================== -->
+    <section class="slide" data-title="3-Step Zero-App Solution" data-notes="Show how anyone—bystander or 108 EMT—uses RightTrauma in 10 seconds with EN/Odia icons, capability + freshness routing, and resilient two-way 2G SMS.">
+      <div class="eyebrow">04 · Our Solution</div>
+      <h2 class="slide-title">3 Steps, Zero App Download, Zero New Hardware</h2>
+      <p class="lead">Built for panicked rural bystanders in English or ଓଡ଼ିଆ — and upgraded with one tap for trained 108 ambulance staff.</p>
+      <div class="body">
+        <div class="grid-3">
+          <div class="card card-teal">
+            <span class="pill pill-teal">STEP 1 · 10 SECONDS</span>
+            <h3 style="margin-top:10px;font-size:19px;">3 Simple Picture Taps</h3>
+            <div style="display:flex;gap:10px;margin:10px 0;">
+              <svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><path d="M16 22c0-5 3.5-9 8-9s8 4 8 9c0 2-1 4-2.5 5.5V31h-11v-3.5C17 26 16 24 16 22z" fill="#2563eb"/></svg>
+              <svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><path d="M24 12v11M24 18c-6 0-11 4.5-11 12 0 3 2 4.5 5 4.5s4.5-2 4.5-5V20M24 18c6 0 11 4.5 11 12 0 3-2 4.5-5 4.5s-4.5-2-4.5-5V20" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/></svg>
+              <svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><path d="M24 11s-10 12-10 18a10 10 0 0 0 20 0c0-6-10-18-10-18z" fill="#dc2626"/></svg>
+            </div>
+            <ul>
+              <li><strong>EN / ଓଡ଼ିଆ</strong> zero-reading icons + audio prompt.</li>
+              <li><strong>10s safety rule:</strong> unanswered or “Not Sure” safely upgrades to urgent care.</li>
+              <li>Optional <strong>108 EMT drawer:</strong> spine, child, pregnant, &amp; Hidden Bleeding check (<code>HR/SBP &gt; 0.9</code>).</li>
+            </ul>
+          </div>
+          <div class="card card-amber">
+            <span class="pill pill-amber">STEP 2 · SMART RANKING</span>
+            <h3 style="margin-top:10px;font-size:19px;">Right Hospital + Freshness</h3>
+            <div style="background:#fff;border:1px solid #fcd34d;border-radius:8px;padding:10px;margin:10px 0;font-size:12.5px;font-weight:700;text-align:center;">
+              Drive (rain, night) + Wait + Old Info Penalty + Backup Risk
+            </div>
+            <ul>
+              <li>Checks <strong>CT, Neuro, Blood, ICU, Child &amp; OB</strong> readiness.</li>
+              <li><strong>Freshness Decay:</strong> Recent (<code>+0m</code>), Older (<code>+6m</code>), Out-of-date (<code>+15m</code> + EMT warning).</li>
+              <li><strong>Quick Stop First:</strong> if main hospital &gt;40m away, stops at a clinic to stabilize first.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">STEP 3 · 2G RESILIENCE</span>
+            <h3 style="margin-top:10px;font-size:19px;">Two-Way SMS Handshake</h3>
+            <div style="background:#0f172a;color:#5eead4;border-radius:8px;padding:10px;margin:10px 0;font-family:var(--mono);font-size:11px;word-break:break-all;">
+              RT1|L1|20.21,85.69|27m|TO|CT,NS,BLD,ICU,UNH|#482
+            </div>
+            <ul>
+              <li>Always <strong>≤160 chars</strong> — works even when 4G dies.</li>
+              <li><strong>No-Signal Queue:</strong> buffers locally and sends in order when signal returns.</li>
+              <li>Nurse sends <code>HB|AIIMS|CT0|...</code> → ambulance <strong>reroutes live</strong>; no ACK → backup alerted.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ribbon">Built for India's real rural highway conditions: <span>no smartphones required for hospitals, no buzzwords, 100% explainable rules.</span></div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 4 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 5: COMPARISON ==================== -->
+    <section class="slide" data-title="Why We Beat Typical Entries" data-notes="Judges see dozens of smart-helmet IoT and nearest-hospital SOS pitches. Contrast zero hardware, offline SMS, freshness risk pricing, and surge balancing cleanly.">
+      <div class="eyebrow">05 · Competitive Edge</div>
+      <h2 class="slide-title">Why RightTrauma Beats Typical Hackathon Entries</h2>
+      <p class="lead">Deployed tomorrow with zero hardware procurement, zero app install friction, and honest offline resilience.</p>
+      <div class="body">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Nearest-Hospital SOS</th>
+              <th>Smart Helmet / IoT</th>
+              <th>Green Corridor Only</th>
+              <th style="background:#0f766e;">RightTrauma ✓</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stops wrong-door referral loops</strong></td><td class="no">✕ Nearest only</td><td class="no">✕ Sends SOS only</td><td class="mid">~ Assumes right dest.</td><td class="yes">✓ Capability-aware</td></tr>
+            <tr><td><strong>Vehicle hardware cost</strong></td><td class="yes">₹0</td><td class="no">₹1,500–₹8,000+</td><td class="mid">Signal infra needed</td><td class="yes">✓ ₹0 (software-only)</td></tr>
+            <tr><td><strong>Works in 2G / dead zones</strong></td><td class="no">✕ Needs 4G/data</td><td class="no">✕ Needs cellular/IoT</td><td class="no">✕ Connected grid</td><td class="yes">✓ 2-way SMS + queue</td></tr>
+            <tr><td><strong>Prices stale hospital data</strong></td><td class="no">✕ Ignored</td><td class="no">✕ N/A</td><td class="no">✕ Ignored</td><td class="yes">✓ +0m / +6m / +15m</td></tr>
+            <tr><td><strong>Multi-victim bus crash balancing</strong></td><td class="no">✕ Chokes 1 ER</td><td class="no">✕ N/A</td><td class="no">✕ Single route</td><td class="yes">✓ L1→L2→L3 surge</td></tr>
+            <tr><td><strong>EN / ଓଡ଼ିଆ zero-reading UX</strong></td><td class="no">✕ Text forms</td><td class="no">✕ N/A</td><td class="no">✕ Backend only</td><td class="yes">✓ Icons + audio + 10s</td></tr>
+            <tr class="hl"><td><strong>PM-RAHAT · Rah-Veer · eDAR fit</strong></td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="yes">✓ Schema-ready PoC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 5 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 6: LIVE SYSTEM ARCHITECTURE ==================== -->
+    <section class="slide" data-title="Live System Architecture" data-notes="Highlight engineering discipline: zero-build modular JS, shared locked data contract, zero-dependency Python 3 server, automatic localStorage fallback, and 20/20 passing automated tests.">
+      <div class="eyebrow">06 · Live System Architecture</div>
+      <h2 class="slide-title">Modular, Zero-Build, Works Online or 100% Offline</h2>
+      <p class="lead">Every module speaks one locked contract—no merge conflicts, no fragile API keys, and <strong>20/20 automated tests passing</strong>.</p>
+      <div class="body">
+        <div class="card" style="padding:20px;">
+          <svg viewBox="0 0 960 220" style="width:100%;height:auto;">
+            <!-- Box 1: UI -->
+            <rect x="16" y="42" width="190" height="130" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+            <text x="111" y="72" text-anchor="middle" font-size="14" font-weight="900" fill="#1e3a8a">Plain-Language UI</text>
+            <text x="111" y="96" text-anchor="middle" font-size="12" fill="#334155">index.html · styles.css</text>
+            <text x="111" y="116" text-anchor="middle" font-size="12" fill="#334155">triage.js (EN / ଓଡ଼ିଆ)</text>
+            <text x="111" y="136" text-anchor="middle" font-size="12" fill="#334155">Waterfall + EMT Mode</text>
+            <text x="111" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">5 Guided Tabs</text>
+
+            <line x1="206" y1="107" x2="256" y2="107" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="256,101 268,107 256,113" fill="#0f172a"/>
+
+            <!-- Box 2: Engine -->
+            <rect x="270" y="24" width="215" height="168" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+            <text x="377" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#115e59">Core Brain (Deterministic)</text>
+            <text x="377" y="78" text-anchor="middle" font-size="12" fill="#0f172a">contract.js (locked schema)</text>
+            <text x="377" y="100" text-anchor="middle" font-size="12" fill="#0f172a">engine.js (Freshness + Surge)</text>
+            <text x="377" y="122" text-anchor="middle" font-size="12" fill="#0f172a">sms.js (RT1 / HB / ACK)</text>
+            <text x="377" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">No LLM · No Blockchain</text>
+            <text x="377" y="168" text-anchor="middle" font-size="11" fill="#475569">100% explainable rules</text>
+
+            <line x1="485" y1="80" x2="538" y2="68" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="536,62 550,65 539,74" fill="#0f172a"/>
+            <line x1="485" y1="138" x2="538" y2="152" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="539,146 550,155 536,158" fill="#0f172a"/>
+
+            <!-- Box 3a: server.py -->
+            <rect x="552" y="24" width="185" height="78" rx="11" fill="#0f172a"/>
+            <text x="644" y="52" text-anchor="middle" font-size="14" font-weight="900" fill="#2dd4bf">server.py (Online)</text>
+            <text x="644" y="72" text-anchor="middle" font-size="11.5" fill="#e2e8f0">Python 3 stdlib · 8 APIs</text>
+            <text x="644" y="88" text-anchor="middle" font-size="11" fill="#94a3b8">/api/sms/inbound · sync</text>
+
+            <!-- Box 3b: localStorage -->
+            <rect x="552" y="116" width="185" height="78" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="644" y="144" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">Offline Fallback</text>
+            <text x="644" y="164" text-anchor="middle" font-size="11.5" fill="#475569">localStorage Outbox Queue</text>
+            <text x="644" y="180" text-anchor="middle" font-size="11" fill="#475569">Auto-flushes on 2G restore</text>
+
+            <line x1="737" y1="107" x2="778" y2="107" stroke="#0f172a" stroke-width="2.5"/>
+            <polygon points="778,101 790,107 778,113" fill="#0f172a"/>
+
+            <!-- Box 4: Policy & Proof -->
+            <rect x="792" y="42" width="152" height="130" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <text x="868" y="72" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0f172a">Policy &amp; Proof</text>
+            <text x="868" y="96" text-anchor="middle" font-size="11.5" fill="#334155">policy.js (eDAR/Rah-Veer)</text>
+            <text x="868" y="116" text-anchor="middle" font-size="11.5" fill="#334155">coverage.js (35-pt map)</text>
+            <text x="868" y="136" text-anchor="middle" font-size="11.5" fill="#334155">benchmark.py (1,000 runs)</text>
+            <text x="868" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Replay Seed URLs</text>
+          </svg>
+        </div>
+        <div class="grid-4">
+          <div class="card"><h3>9 / 9 Passed</h3><p class="small muted"><code>test_loga.js</code> — routing, freshness, SMS, ACK &amp; Surge</p></div>
+          <div class="card"><h3>6 / 6 Passed</h3><p class="small muted"><code>test_full.js</code> — Waterfall, Odia, SI, Policy, Gap &amp; Seeds</p></div>
+          <div class="card"><h3>5 / 5 Passed</h3><p class="small muted"><code>test_server.py</code> — REST APIs, ≤160 guard &amp; sync</p></div>
+          <div class="card card-teal"><h3>48 / 160 chars</h3><p class="small muted">Live outbound alert leaves plenty of headroom on 2G</p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 6 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 7: POLICY & COERS ALIGNMENT ==================== -->
+    <section class="slide" data-title="Policy & CoERS Alignment" data-notes="Stress honesty: every policy output is clearly labeled 'schema-ready PoC export' — we do NOT claim live government API connections, while speaking exact CoERS/MoRTH/Odisha language.">
+      <div class="eyebrow">07 · Policy &amp; CoERS Alignment</div>
+      <h2 class="slide-title">Built to Plug Straight Into India’s Road-Safety Schemes</h2>
+      <p class="lead">One tap from every dispatch generates four standards-aligned packets—clearly labeled <strong>schema-ready PoC demo exports</strong>.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="card card-teal">
+            <span class="pill pill-teal">COERS FRAMEWORK</span>
+            <h3 style="margin-top:8px;font-size:19px;">TPL Readiness Badge</h3>
+            <p>Displays each facility’s Trauma Care Preparedness Level across <strong>5 live checks:</strong> CT Scanner, Neurosurgery, Blood Bank, ICU Beds, and ER Wait.</p>
+          </div>
+          <div class="card card-amber">
+            <span class="pill pill-amber">ZERO DEPOSIT DELAY</span>
+            <h3 style="margin-top:8px;font-size:19px;">PM-RAHAT Cashless Notice</h3>
+            <p>Auto-attaches intake notice: <strong>up to ₹1.5 lakh for 7 days</strong> cashless treatment (stabilization up to <strong>24h</strong> non-life-threatening / <strong>48h</strong> life-threatening).</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">GOOD SAMARITAN · MV ACT §134A</span>
+            <h3 style="margin-top:8px;font-size:19px;">Anonymous Rah-Veer Receipt</h3>
+            <p>Generates an anonymous-first rescue ticket (<code>#ref</code>, GPS, hospital, timestamp) supporting the <strong>₹25,000 Rah-Veer reward</strong> via Odisha’s District Appraisal Sub-Committee.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-navy" style="background:#e2e8f0;color:#0f172a;">MORTH WORKFLOW READY</span>
+            <h3 style="margin-top:8px;font-size:19px;">eDAR Pre-Fill JSON Export</h3>
+            <p>One-click download containing case reference, GPS, crash energy flag, triage level, EMT modifiers, routed hospital, diversion log, and timestamps.</p>
+          </div>
+        </div>
+        <div class="card card-navy" style="padding:12px 18px;font-size:13.5px;">
+          <strong style="color:#f59e0b;">Honest Disclaimer:</strong> No live government APIs are claimed in this prototype. All TPL, PM-RAHAT, Rah-Veer, and eDAR outputs are structured, downloadable <em>schema-ready PoC exports</em> ready for official integration during a district pilot.
+        </div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 7 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 8: BENCHMARKS & HONEST LIMITS ==================== -->
+    <section class="slide" data-title="Benchmarks & Honest Limits" data-notes="This slide wins huge credibility with IIT Madras reviewers: deterministic 1,000-run Monte Carlo with 95% CIs, PLUS honest 'Where RightTrauma Fails' curves using common random numbers.">
+      <div class="eyebrow">08 · Scientific Validation</div>
+      <h2 class="slide-title">1,000-Run Monte Carlo Proof &amp; Honest Failure Limits</h2>
+      <p class="lead">Seed <code>20261226</code> · NH-16 corridor · 95% confidence intervals · Common random numbers for degradation sweeps.</p>
+      <div class="body">
+        <table>
+          <thead>
+            <tr>
+              <th>Dispatch Policy</th>
+              <th>Median ETA</th>
+              <th>p95 Delay</th>
+              <th>Inside 60 min (95% CI)</th>
+              <th>Wrong-Door Loops</th>
+              <th>Loop Reduction</th>
+              <th>Over-Triage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Naive Nearest</strong></td><td>23.9m</td><td>87.9m</td><td>69.5% (66.6–72.4%)</td><td>35.6%</td><td>—</td><td>0.0%</td></tr>
+            <tr><td><strong>Always-L1</strong></td><td>33.5m</td><td>78.5m</td><td>85.3% (83.1–87.5%)</td><td>9.7%</td><td>-72.8%</td><td>22.8%</td></tr>
+            <tr class="hl"><td><strong>RightTrauma ✓</strong></td><td>19.6m</td><td>62.5m</td><td class="yes">94.3% (92.9–95.7%)</td><td class="yes">2.1%</td><td class="yes">-94.1%</td><td>5.4%</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card" style="padding:12px 16px;">
+            <h3>Where RightTrauma Fails: Outdated Hospital Info</h3>
+            <svg viewBox="0 0 380 140" style="width:100%;height:auto;">
+              <line x1="42" y1="108" x2="355" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="42" y1="18" x2="42" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="34" y="111" text-anchor="end" font-size="10" fill="#64748b">0%</text>
+              <text x="34" y="65" text-anchor="end" font-size="10" fill="#64748b">3%</text>
+              <text x="34" y="22" text-anchor="end" font-size="10" fill="#64748b">6%</text>
+              <polyline points="55,97 130,88 242,67 345,45" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <circle cx="55" cy="97" r="4.5" fill="#dc2626"/><text x="55" y="88" text-anchor="middle" font-size="10" font-weight="800">0.7%</text><text x="55" y="125" text-anchor="middle" font-size="10">0% old</text>
+              <circle cx="130" cy="88" r="4.5" fill="#dc2626"/><text x="130" y="79" text-anchor="middle" font-size="10" font-weight="800">1.3%</text><text x="130" y="125" text-anchor="middle" font-size="10">10% old</text>
+              <circle cx="242" cy="67" r="4.5" fill="#dc2626"/><text x="242" y="58" text-anchor="middle" font-size="10" font-weight="800">2.7%</text><text x="242" y="125" text-anchor="middle" font-size="10">25% old</text>
+              <circle cx="345" cy="45" r="4.5" fill="#dc2626"/><text x="345" y="36" text-anchor="middle" font-size="10" font-weight="800">4.2%</text><text x="345" y="125" text-anchor="middle" font-size="10">40% old</text>
+            </svg>
+            <p class="small muted">Unexpected referral rate rises 6× when 40% of hospital statuses are stale—proving why our 2h nurse SMS check matters.</p>
+          </div>
+          <div class="card" style="padding:12px 16px;">
+            <h3>Where RightTrauma Fails: Dead-Zone Alert Delay</h3>
+            <svg viewBox="0 0 380 140" style="width:100%;height:auto;">
+              <line x1="42" y1="108" x2="355" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="42" y1="18" x2="42" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="34" y="111" text-anchor="end" font-size="10" fill="#64748b">15m</text>
+              <text x="34" y="65" text-anchor="end" font-size="10" fill="#64748b">22m</text>
+              <text x="34" y="22" text-anchor="end" font-size="10" fill="#64748b">30m</text>
+              <polyline points="55,80 113,74 200,65 345,50" fill="none" stroke="#d97706" stroke-width="3"/>
+              <circle cx="55" cy="80" r="4.5" fill="#d97706"/><text x="55" y="71" text-anchor="middle" font-size="10" font-weight="800">19.6m</text><text x="55" y="125" text-anchor="middle" font-size="10">0m</text>
+              <circle cx="113" cy="74" r="4.5" fill="#d97706"/><text x="113" y="65" text-anchor="middle" font-size="10" font-weight="800">20.6m</text><text x="113" y="125" text-anchor="middle" font-size="10">2m</text>
+              <circle cx="200" cy="65" r="4.5" fill="#d97706"/><text x="200" y="56" text-anchor="middle" font-size="10" font-weight="800">22.1m</text><text x="200" y="125" text-anchor="middle" font-size="10">5m</text>
+              <circle cx="345" cy="50" r="4.5" fill="#d97706"/><text x="345" y="41" text-anchor="middle" font-size="10" font-weight="800">24.6m</text><text x="345" y="125" text-anchor="middle" font-size="10">10m delay</text>
+            </svg>
+            <p class="small muted">Golden-Hour % drops gently from <strong>94.3% → 92.9%</strong> even at 10m pre-alert delay. All delays are explicit PoC assumptions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 8 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 9: NH-16 GAP MAP & PILOT ==================== -->
+    <section class="slide" data-title="NH-16 Gap Map & Pilot" data-notes="Show District CMOs that RightTrauma isn't just reactive dispatch—it also finds highway coverage gaps and runs a 90-day shadow pilot for ~₹3k–8k/district/month.">
+      <div class="eyebrow">09 · Strategic Policy &amp; Pilot</div>
+      <h2 class="slide-title">NH-16 Gap Map &amp; 90-Day Shadow Pilot Plan</h2>
+      <p class="lead">Reuses the same live routing engine across 35 highway spots to guide where Odisha places extra ambulances and CHC resources.</p>
+      <div class="body">
+        <div class="card card-navy" style="padding:18px 22px;">
+          <svg viewBox="0 0 860 120" style="width:100%;height:auto;">
+            <text x="12" y="22" fill="#f8fafc" font-size="13" font-weight="800">NH-16 Khordha → Bhubaneswar → Cuttack (Monsoon Night, 35 sampled road points)</text>
+            <!-- Stylized band reflecting corridor coverage -->
+            <rect x="12" y="38" width="120" height="36" rx="4" fill="#dc2626"/>
+            <rect x="132" y="38" width="120" height="36" fill="#f59e0b"/>
+            <rect x="252" y="38" width="380" height="36" fill="#16a34a"/>
+            <rect x="632" y="38" width="130" height="36" fill="#f59e0b"/>
+            <rect x="762" y="38" width="86" height="36" rx="4" fill="#dc2626"/>
+            <rect x="12" y="38" width="836" height="36" rx="4" fill="none" stroke="#fff" stroke-width="1.2"/>
+            <text x="12" y="96" fill="#cbd5e1" font-size="11.5">W. Khordha</text>
+            <text x="200" y="96" fill="#cbd5e1" font-size="11.5">DHH Khordha</text>
+            <text x="395" y="96" fill="#bbf7d0" font-size="11.5" font-weight="700">AIIMS BBSR → SCB Cuttack (≤40m)</text>
+            <text x="770" y="96" fill="#cbd5e1" font-size="11.5">N. Tangi</text>
+            <text x="12" y="114" fill="#94a3b8" font-size="10.5">Green: Direct L1 ≤40m  ·  Yellow: Quick Stop First ≤60m  ·  Red: Coverage Gap &gt;60m  (Illustrative summary; interactive live map in Tab 4)</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card card-teal">
+            <div class="stat-big" style="font-size:34px;color:#0f766e;">~₹3k–8k</div>
+            <div class="stat-label">Estimated cost per district / month<br/><span class="small muted">SMS gateway + lightweight server · ₹0 hardware</span></div>
+          </div>
+          <div class="card card-amber">
+            <div class="stat-big" style="font-size:34px;color:#b45309;">90 Days</div>
+            <div class="stat-label">Shadow Pilot (Zero Disruption)<br/><span class="small muted">Logs beside existing 108 dispatch on NH-16</span></div>
+          </div>
+          <div class="card">
+            <div class="stat-big" style="font-size:34px;color:#0f172a;">2-Hour</div>
+            <div class="stat-label">Exception-First Nurse SMS<br/><span class="small muted">Shift handover + instant alert on CT/blood loss</span></div>
+          </div>
+        </div>
+        <div class="ribbon">Interactive <span>What-If</span> sliders in Tab 4 let District CMOs test “+1 ALS West” or “Upgrade CHC Tangi CT+Blood” instantly.</div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Road Safety Hackathon 2027</span><span>Slide 9 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 10: TEAM & CLEAR ASK ==================== -->
+    <section class="slide slide-dark" data-title="Team & Clear Ask" data-notes="Close with confidence and a specific, realistic ask: a 90-day shadow pilot with Odisha Health Mission / 108 EMRI / NHAI on the Khordha–Bhubaneswar–Cuttack stretch.">
+      <div class="eyebrow">10 · Team &amp; Next Step</div>
+      <h2 class="slide-title" style="color:#fff;font-size:34px;">Built to Run With 108 Ambulances Tomorrow</h2>
+      <p class="lead" style="font-size:17px;">Four focused builders · Modular architecture · Zero fluff · Honest PoC</p>
+      <div class="body">
+        <div class="grid-4">
+          <div class="card-dark">
+            <span class="pill pill-amber">CORE &amp; SMS</span>
+            <h3 style="margin-top:10px;color:#fff;font-size:20px;">Loga</h3>
+            <p class="small" style="color:#cbd5e1;margin-top:4px;">Two-way SMS &amp; ACK escalation, Freshness Decay scoring, 10-victim Surge Mode, <code>server.py</code>.</p>
+          </div>
+          <div class="card-dark">
+            <span class="pill pill-teal">UI &amp; TRIAGE</span>
+            <h3 style="margin-top:10px;color:#fff;font-size:20px;">Naresh</h3>
+            <p class="small" style="color:#cbd5e1;margin-top:4px;">60-min Waterfall Bar, EN / ଓଡ଼ିଆ pictograms &amp; audio, 10s safety rule, EMT Shock Index mode.</p>
+          </div>
+          <div class="card-dark">
+            <span class="pill pill-navy">POLICY &amp; QA</span>
+            <h3 style="margin-top:10px;color:#fff;font-size:20px;">Lokesh</h3>
+            <p class="small" style="color:#cbd5e1;margin-top:4px;">TPL / PM-RAHAT / Rah-Veer / eDAR packet, NH-16 Gap Map, Seed URLs &amp; 1,000-run benchmark.</p>
+          </div>
+          <div class="card-dark">
+            <span class="pill pill-green">STORY &amp; DEMO</span>
+            <h3 style="margin-top:10px;color:#fff;font-size:20px;">Jana</h3>
+            <p class="small" style="color:#cbd5e1;margin-top:4px;">12-slide pitch deck, 3-min explainer video, captions, backup PDF &amp; submission QA.</p>
+          </div>
+        </div>
+        <div class="card-dark" style="border:2px solid #2dd4bf;padding:20px 24px;margin-top:6px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:#2dd4bf;text-transform:uppercase;">Our Ask</div>
+          <div style="font-size:22px;font-weight:800;color:#fff;margin-top:4px;">Approve a 90-day non-disruptive <span style="color:#f59e0b;">shadow pilot</span> on NH-16 (Khordha–Bhubaneswar–Cuttack) with Odisha Health Mission / 108 EMRI / NHAI.</div>
+          <p class="small" style="color:#cbd5e1;margin-top:8px;">Success metric: verify real referral-loop reduction, nurse SMS compliance, and SMS delivery latency before scaling statewide.</p>
+        </div>
+      </div>
+      <div class="s-foot"><span>github.com/logashreemohan/roadsafety</span><span>Slide 10 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 11 (BONUS): SURGE MODE ==================== -->
+    <section class="slide" data-title="Bonus: Mass-Casualty Surge Mode" data-notes="Bonus proof slide for Loga's Feature #4: real Indian highway bus crashes send 10+ victims simultaneously. Show live numbers directly from engine.js.">
+      <div class="eyebrow">11 · Bonus Proof · Mass-Casualty Surge Mode (#4)</div>
+      <h2 class="slide-title">10-Victim NH-16 Bus Crash: No Single ER Bottleneck</h2>
+      <p class="lead">Preset scenario: <strong>2 Very Urgent (L1), 4 Serious (L2), 4 Minor (L3)</strong> in monsoon night conditions (+10m / +6m / +3m wait per victim).</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="card card-red">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Sending Everyone to 1 Hospital</h3><span class="pill pill-red">BOTTLENECKED</span></div>
+            <div class="grid-2" style="gap:10px;margin-top:12px;">
+              <div><div class="stat-big" style="color:#b91c1c;">4 / 10</div><div class="stat-label">Reached inside 60 min</div></div>
+              <div><div class="stat-big" style="color:#b91c1c;">70 min</div><div class="stat-label">Peak CT/ER wait</div></div>
+            </div>
+            <p class="small" style="margin-top:12px;">Every ambulance rushes to the single nearest apex L1 trauma center—choking its CT scanner so <strong>6 of 10 victims breach the Golden Hour.</strong></p>
+          </div>
+          <div class="card card-teal">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><h3>RightTrauma Shared Plan</h3><span class="pill pill-teal">+6 MORE SAVED</span></div>
+            <div class="grid-2" style="gap:10px;margin-top:12px;">
+              <div><div class="stat-big" style="color:#0f766e;">10 / 10</div><div class="stat-label">Reached inside 60 min</div></div>
+              <div><div class="stat-big" style="color:#0f766e;">34 min</div><div class="stat-label">Peak wait (-36 min)</div></div>
+            </div>
+            <p class="small" style="margin-top:12px;">Sorts <strong>L1 → L2 → L3</strong>, updates simulated wait after every assignment, and spreads patients cleanly across 5 corridor hospitals.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Actual Live Load Distribution (RightTrauma <code>engine.js</code>)</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:13px;">
+            <div style="display:grid;grid-template-columns:160px 1fr 90px;align-items:center;gap:10px;"><strong>CHC Jatni (L3)</strong><div style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;"><div style="width:100%;height:100%;background:#0f766e;"></div></div><span class="mono">4 minor</span></div>
+            <div style="display:grid;grid-template-columns:160px 1fr 90px;align-items:center;gap:10px;"><strong>AIIMS BBSR (L1)</strong><div style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;"><div style="width:50%;height:100%;background:#dc2626;"></div></div><span class="mono">2 critical</span></div>
+            <div style="display:grid;grid-template-columns:160px 1fr 90px;align-items:center;gap:10px;"><strong>DHH Khordha (L2)</strong><div style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;"><div style="width:50%;height:100%;background:#f59e0b;"></div></div><span class="mono">2 serious</span></div>
+            <div style="display:grid;grid-template-columns:160px 1fr 90px;align-items:center;gap:10px;"><strong>Capital &amp; BBSR L2</strong><div style="background:#e2e8f0;height:20px;border-radius:999px;overflow:hidden;display:flex;"><div style="width:25%;height:100%;background:#f59e0b;"></div><div style="width:25%;height:100%;background:#d97706;"></div></div><span class="mono">1 + 1</span></div>
+          </div>
+          <p class="small muted" style="margin-top:8px;">Includes stress-test edge fallbacks for <strong>All CT Scanners = 0</strong> and <strong>All Hospital Info Stale (&gt;6h)</strong> — zero crashes, zero unassigned victims.</p>
+        </div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Bonus Slide 11</span><span>Slide 11 of 12</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 12 (APPENDIX): SMS, SEEDS & VIDEO ==================== -->
+    <section class="slide" data-title="Appendix: SMS, Seeds & Video Plan" data-notes="Handy appendix for technical Q&A: exact SMS wire formats, replayable Judge Seed URL, and Jana's 3-minute explainer video storyboard.">
+      <div class="eyebrow">12 · Appendix · Reproducibility &amp; Demo Reference</div>
+      <h2 class="slide-title">SMS Wire Formats, Replay Seeds &amp; 3-Min Video Plan</h2>
+      <p class="lead">Everything judges need to verify the prototype independently and reproduce exact demo scenarios.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="stack" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <h3>Compact 2G SMS Grammar (≤160 chars)</h3>
+              <div style="font-family:var(--mono);font-size:11.5px;display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+                <div style="background:#0f172a;color:#5eead4;padding:8px;border-radius:6px;"><strong>OUT:</strong> RT1|L1|20.21,85.69|27m|TO|CT,NS,BLD,ICU,UNH|#482</div>
+                <div style="background:#eff6ff;color:#1e3a8a;padding:8px;border-radius:6px;"><strong>HB (Full):</strong> HB|AIIMS|CT0|NS1|BLD2|ICU1|W35</div>
+                <div style="background:#eff6ff;color:#1e3a8a;padding:8px;border-radius:6px;"><strong>HB (Short):</strong> HB|AIIMS|CT0|ICU1|W40</div>
+                <div style="background:#dcfce7;color:#166534;padding:8px;border-radius:6px;"><strong>ACK:</strong> ACK|AIIMS|BAY2|CT-OK|#482</div>
+              </div>
+            </div>
+            <div class="card card-amber">
+              <h3>Judge Replay Seed URLs</h3>
+              <p class="small" style="margin-top:4px;">Open directly to reproduce exact state:</p>
+              <div style="font-family:var(--mono);font-size:11px;background:#fff;padding:8px;border-radius:6px;margin-top:6px;word-break:break-all;border:1px solid #fcd34d;">
+                ?seed=20261226&amp;rain=1&amp;night=1&amp;stale=0.25&amp;lang=or&amp;tab=triage
+              </div>
+              <p class="small muted" style="margin-top:6px;">Source &amp; tests: <code>github.com/logashreemohan/roadsafety</code></p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>3-Minute Explainer Video Storyboard (Jana)</h3>
+            <table style="margin-top:8px;font-size:12px;">
+              <thead><tr><th>Time</th><th>Visual</th><th>Core Beat</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">0:00–0:25</td><td>Odisha stat + transfer loop</td><td>Why nearest clinic kills inside 60m</td></tr>
+                <tr><td class="mono">0:25–0:55</td><td>EN / ଓଡ଼ିଆ + Waterfall</td><td>Zero-app triage &amp; Rain/Night flip</td></tr>
+                <tr><td class="mono">0:55–1:30</td><td><code>HB|CT0</code> + No Signal + ACK</td><td>Live diversion &amp; offline queue</td></tr>
+                <tr><td class="mono">1:30–2:00</td><td>10-victim Surge Mode</td><td>4/10 vs 10/10 inside Golden Hour</td></tr>
+                <tr><td class="mono">2:00–2:30</td><td>Policy card + Gap Map</td><td>PM-RAHAT, Rah-Veer, CMO map</td></tr>
+                <tr><td class="mono">2:30–3:00</td><td>Benchmark + ₹3k–8k pilot</td><td>Honest limits &amp; 108 readiness</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="padding:10px 14px;font-size:12px;color:#475569;">
+          <strong>Keyboard shortcuts in this deck:</strong> <code>← / →</code> Navigate slides · <code>N</code> Speaker notes · <code>O</code> Slide grid · <code>F</code> Fullscreen · <code>Ctrl+P</code> Save as backup PDF (16:9 landscape, preserves Odia glyphs).
+        </div>
+      </div>
+      <div class="s-foot"><span>RightTrauma · Appendix Slide 12</span><span>Slide 12 of 12</span></div>
+    </section>
+
+  </main>
+
+  <!-- Presenter Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn">← Prev</button>
+    <span id="counter" style="min-width:72px;text-align:center;font-weight:700;">1 / 12</span>
+    <button class="ctrl-btn" id="nextBtn">Next →</button>
+    <button class="ctrl-btn" id="notesBtn">Notes (N)</button>
+    <button class="ctrl-btn" id="overviewBtn">Grid (O)</button>
+    <button class="ctrl-btn" id="fsBtn">Fullscreen (F)</button>
+    <button class="ctrl-btn accent" id="printBtn">Export PDF (Ctrl+P)</button>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-panel" id="notesPanel">
+    <strong>Speaker Notes:</strong>
+    <p id="notesText" style="margin-top:6px;line-height:1.5;"></p>
+  </aside>
+
+  <!-- Slide Overview Grid -->
+  <div class="overview" id="overview">
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;">
+      <h2 style="color:#fff;margin:0;">All 12 Slides — RightTrauma Pitch Deck</h2>
+      <button class="ctrl-btn accent" id="closeOvBtn">Close (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesText = document.getElementById('notesText');
+      const overview = document.getElementById('overview');
+      const ovGrid = document.getElementById('ovGrid');
+      let idx = 0;
+
+      function renderOverview() {
+        ovGrid.innerHTML = slides.map((s, i) => `
+          <div class="ov-item ${i === idx ? 'current' : ''}" data-i="${i}">
+            <div class="ov-num">SLIDE ${i + 1} / ${slides.length}</div>
+            <div class="ov-title">${s.dataset.title || ''}</div>
+          </div>
+        `).join('');
+        ovGrid.querySelectorAll('.ov-item').forEach((el) => {
+          el.addEventListener('click', () => { show(Number(el.dataset.i)); overview.classList.remove('open'); });
+        });
+      }
+
+      function show(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+        notesText.textContent = slides[idx].dataset.notes || 'No notes for this slide.';
+        renderOverview();
+      }
+
+      document.getElementById('prevBtn').onclick = () => show(idx - 1);
+      document.getElementById('nextBtn').onclick = () => show(idx + 1);
+      document.getElementById('notesBtn').onclick = () => notesPanel.classList.toggle('open');
+      document.getElementById('overviewBtn').onclick = () => overview.classList.toggle('open');
+      document.getElementById('closeOvBtn').onclick = () => overview.classList.remove('open');
+      document.getElementById('printBtn').onclick = () => window.print();
+      document.getElementById('fsBtn').onclick = () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'n' || e.key === 'N') notesPanel.classList.toggle('open');
+        else if (e.key === 'o' || e.key === 'O') overview.classList.toggle('open');
+        else if (e.key === 'f' || e.key === 'F') document.getElementById('fsBtn').click();
+        else if (e.key === 'Escape') { overview.classList.remove('open'); notesPanel.classList.remove('open'); }
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>
